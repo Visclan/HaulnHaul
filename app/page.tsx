@@ -1,3 +1,4 @@
+import { Carrier } from "@/components/carrier/Carrier";
 import { Dispatch } from "@/components/dispatch/Dispatch";
 import { Hero } from "@/components/hero/Hero";
 import { Intro } from "@/components/intro/Intro";
@@ -13,6 +14,7 @@ export default function Home() {
       <Partnership />
       <Dispatch />
       <Journey />
+      <Carrier />
     </main>
   );
 }

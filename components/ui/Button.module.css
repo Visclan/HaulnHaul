@@ -31,6 +31,17 @@
   width: var(--height);
   border-radius: 0 var(--shoulder-s) 0 0;
 }
+/* Both labels share one cell, so the button keeps its width. */
+.label:has(.name) {
+  display: grid;
+  align-items: center;
+}
+.name {
+  grid-area: 1 / 1;
+}
+.name[data-hidden="true"] {
+  visibility: hidden;
+}
 .arrow svg {
   transition: transform var(--d-fast) var(--e-arrive);
 }
