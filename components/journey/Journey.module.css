@@ -1,0 +1,216 @@
+.section {
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  --road: 18px;
+  --marker: calc(var(--road) * 1.9);
+  position: relative;
+  background: var(--c-ink);
+}
+/* On phones section 03's road runs straight down. This carries it on, behind the horizon. */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--road);
+  height: 40vh;
+  /* A transform, because left would round to whole pixels and miss the road above. */
+  transform: translateX(calc(var(--edge) + (var(--marker) - var(--road)) / 2));
+  background:
+    repeating-linear-gradient(var(--c-ink) 0 14px, transparent 14px 28px) center / 2px 100% no-repeat,
+    var(--c-orange);
+}
+
+/* The light surface. --horizon runs from 1, a wide curve, to 0, a straight edge. */
+.day {
+  --road-ahead: var(--c-ink);
+  --horizon: 0;
+  position: relative;
+  padding-top: var(--space-section);
+  border-radius: 50% 50% 0 0 / calc(var(--horizon) * 38vh) calc(var(--horizon) * 38vh) 0 0;
+  overflow: clip;
+}
+
+.headline {
+  position: relative;
+  padding-inline: var(--edge);
+  font: 800 min(14.6vw, 13rem) / 1 var(--f-display);
+  letter-spacing: -0.045em;
+}
+.row {
+  position: relative;
+  display: block;
+  padding-block: 0.1em 0.16em;
+}
+.row + .row {
+  padding-top: 0.2em;
+}
+.mask {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for letters that reach past the line height. */
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+/* Orange never carries text on a light surface, so the word is ink on an orange block. */
+.marked {
+  position: relative;
+  display: inline-block;
+  margin-left: -0.05em;
+  padding-inline: 0.08em 0.1em;
+  isolation: isolate;
+}
+.block {
+  position: absolute;
+  inset: 0.06em 0 -0.04em;
+  z-index: -1;
+  border-top-right-radius: 0.16em;
+  background: var(--c-orange);
+  transform-origin: left;
+}
+.place {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  margin-top: var(--s-3);
+  color: var(--text-muted);
+  font: 500 var(--t-body) / 1.25 var(--f-display);
+  letter-spacing: 0;
+}
+.place::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--c-orange);
+}
+.rule {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--c-ink);
+  transform-origin: left;
+}
+
+/* The scene: a lane above, beside and below the photograph for the road. */
+.scene {
+  --lane: calc(var(--marker) + var(--s-6));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  column-gap: var(--s-5);
+  padding: var(--space-stack) 0 var(--space-section) var(--edge);
+}
+.above,
+.beside,
+.below {
+  z-index: 1;
+}
+.above {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  margin-right: 24vw;
+}
+.beside {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+}
+.below {
+  grid-row: 3;
+  grid-column: 1;
+  margin-top: var(--space-stack);
+}
+
+.frame {
+  grid-row: 2;
+  grid-column: 2;
+  margin-top: var(--s-5);
+  border-top-left-radius: var(--shoulder-l);
+  overflow: clip;
+}
+.lens {
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+}
+/* Taller than its frame by the distance it drifts. */
+.photo {
+  display: block;
+  width: 100%;
+  height: 107.4%;
+  margin-top: -3.7%;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+
+.copy {
+  grid-row: 3;
+  grid-column: 2;
+  padding: var(--space-stack) var(--edge) 0 0;
+  font-family: var(--f-display);
+  text-wrap: pretty;
+}
+.lead {
+  display: block;
+  font: 700 var(--t-h2) / 1.08 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.follow {
+  display: block;
+  max-width: 21em;
+  margin-top: var(--s-5);
+  color: var(--text-muted);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 48rem) {
+  .section {
+    /* The width it had when it left section 03. */
+    --road: max(calc(min(13.2vw, 21svh) * 0.19), 18px);
+  }
+  .section::before {
+    display: none;
+  }
+  .headline {
+    font-size: min(11.8vw, 13rem);
+  }
+  .place {
+    position: absolute;
+    right: 0;
+    bottom: 0.9em;
+    margin: 0;
+    font-size: var(--t-h3);
+  }
+  .lens {
+    aspect-ratio: 16 / 9;
+    max-height: 92svh;
+    width: 100%;
+  }
+  .scene {
+    column-gap: var(--s-6);
+  }
+  .frame {
+    margin-top: var(--s-6);
+  }
+  .below {
+    grid-column: 2;
+    margin-top: var(--s-6);
+    margin-left: 38%;
+  }
+  .copy {
+    display: grid;
+    grid-row: 4;
+    grid-template-columns: 1.35fr 1fr;
+    gap: var(--s-7);
+    padding-top: var(--s-7);
+  }
+  .follow {
+    margin-top: 0;
+  }
+}

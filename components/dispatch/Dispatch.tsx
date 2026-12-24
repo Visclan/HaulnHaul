@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { RoadMap, RoadMarker, RoadTruck } from "@/components/route/Road";
+import { createRoad, type Point } from "@/components/route/createRoad";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import styles from "./Dispatch.module.css";
-import { lengthAtY, roadPath, type Point } from "./route";
-import { TopTractor, TopTrailer, TRUCK } from "./TopTruck";
 import { Loads, Trip, Yard } from "./Visuals";
 
 const SERVICES = [
@@ -74,13 +74,8 @@ export function Dispatch() {
       const [sky] = part("sky");
       const [stop] = part("stop", stage);
       const [stub] = part("stub");
-      const [road] = part<SVGPathElement>("road");
-      const [route] = part<SVGPathElement>("route");
-      const [centre] = part<SVGPathElement>("centre");
-      const [rig] = part<SVGGElement>("rig");
-      const [tractor] = part<SVGGElement>("tractor");
-      const [trailer] = part<SVGGElement>("trailer");
-      const markers = part("marker");
+      const road = createRoad(section);
+      const { markers } = road;
       const services = part("service");
 
       // Offsets, not rectangles, because the headline lines may be mid-animation.
@@ -96,9 +91,6 @@ export function Dispatch() {
       };
 
       // The road, laid through the full stop and the three markers wherever the layout puts them.
-      let total = 0;
-      let scale = 1;
-      let reached: number[] = [];
       const build = () => {
         const box = section.getBoundingClientRect();
         const dot = stopInStage();
@@ -110,10 +102,8 @@ export function Dispatch() {
           const r = el.getBoundingClientRect();
           return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
         });
-        const width = parseFloat(getComputedStyle(route).strokeWidth);
-        scale = (width * 0.68) / TRUCK.width;
+        road.measure();
         const bend = (rows[1].top - rows[0].bottom) / 2;
-        const beyond = (TRUCK.nose + TRUCK.tail) * scale;
 
         const points: Point[] = [
           { x: dot.x, y: opening.offsetTop + opening.offsetHeight - stage.offsetHeight + dot.y },
@@ -128,38 +118,14 @@ export function Dispatch() {
         const last = stops[stops.length - 1];
         if (window.matchMedia("(min-width: 48rem)").matches) {
           const y = rows[rows.length - 1].bottom + bend;
-          points.push({ x: last.x, y }, { x: box.width + beyond, y });
+          points.push({ x: last.x, y }, { x: box.width + road.beyond, y });
         } else {
-          points.push({ x: last.x, y: box.height + beyond });
+          points.push({ x: last.x, y: box.height + road.beyond });
         }
 
         stub.style.left = `${dot.x}px`;
         stub.style.top = `${dot.y}px`;
-        const d = roadPath(points, bend);
-        [road, route, centre].forEach((path) => path.setAttribute("d", d));
-        total = route.getTotalLength();
-        reached = stops.map((marker) => lengthAtY(route, total, marker.y));
-        route.style.strokeDasharray = `${total}`;
-      };
-
-      const place = (el: SVGGElement, at: DOMPoint, from: DOMPoint, to: DOMPoint) => {
-        const angle = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-        el.setAttribute("transform", `translate(${at.x} ${at.y}) rotate(${angle}) scale(${scale})`);
-      };
-      /** Lays the orange as far as `distance` and puts the truck's kingpin there. */
-      const drive = (distance: number, truckAt = distance) => {
-        route.style.strokeDashoffset = `${total - distance}`;
-        const pin = route.getPointAtLength(truckAt);
-        const steer = route.getPointAtLength(truckAt + TRUCK.kingpinToSteer * scale);
-        const axles = route.getPointAtLength(truckAt - TRUCK.kingpinToAxles * scale);
-        // Not until the whole truck fits on the road.
-        const length = TRUCK.tail * scale;
-        rig.style.opacity = `${gsap.utils.clamp(0, 1, (truckAt - length) / length)}`;
-        if (truckAt > length) {
-          if (truckAt + TRUCK.kingpinToSteer * scale < total) place(tractor, pin, pin, steer);
-          place(trailer, pin, axles, pin);
-        }
-        markers.forEach((marker, i) => marker.toggleAttribute("data-on", distance >= reached[i] - 1));
+        road.lay(points, bend, stops);
       };
 
       const mm = gsap.matchMedia();
@@ -167,7 +133,7 @@ export function Dispatch() {
       mm.add("(prefers-reduced-motion: reduce)", () => {
         const still = contextSafe!(() => {
           build();
-          drive(total, (reached[1] + reached[2]) / 2);
+          road.drive(road.total, (road.reached[1] + road.reached[2]) / 2);
         });
         const observer = new ResizeObserver(still);
         observer.observe(section);
@@ -197,7 +163,18 @@ export function Dispatch() {
           .timeline({
             defaults: { ease: "none" },
             onUpdate: drawSky,
-            scrollTrigger: { trigger: opening, start: "top bottom", end: "top top", scrub: true },
+            scrollTrigger: {
+              trigger: opening,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+              // A refresh can clear the hidden start of lines that have not risen yet. Passing the end restores it.
+              onRefresh: ({ animation }) => {
+                const at = animation!.progress();
+                animation!.progress(1, true).progress(at, true);
+                drawSky();
+              },
+            },
           })
           .to(shape, { bowl: 1, duration: 0.7 }, 0.3);
         // Both copies of the headline rise together.
@@ -220,7 +197,7 @@ export function Dispatch() {
         const follow = gsap.quickTo(now, "distance", {
           duration: 0.5,
           ease: "power3.out",
-          onUpdate: () => drive(now.distance),
+          onUpdate: () => road.drive(now.distance),
         });
         let scrolls: number[] = [];
         let distances: number[] = [];
@@ -233,10 +210,10 @@ export function Dispatch() {
             1,
             scrolls.findIndex((s) => scroll <= s),
           );
-          if (scroll >= scrolls[scrolls.length - 1]) return total;
+          if (scroll >= scrolls[scrolls.length - 1]) return road.total;
           return gsap.utils.clamp(
             0,
-            total,
+            road.total,
             gsap.utils.mapRange(scrolls[i - 1], scrolls[i], distances[i - 1], distances[i], scroll),
           );
         };
@@ -259,15 +236,15 @@ export function Dispatch() {
               scrolls.push(Math.min(Math.max(meet, scrolls[i] + 40, top), latest));
             });
             scrolls.push(self.end);
-            distances = [0, ...reached, total];
+            distances = [0, ...road.reached, road.total];
             now.distance = target(self.scroll());
             follow(now.distance, now.distance);
-            drive(now.distance);
+            road.drive(now.distance);
             holdStub(self);
           },
           onUpdate: (self) => {
             // A page restored part-way down updates before its first refresh has laid the road.
-            if (!total) return;
+            if (!road.total) return;
             follow(target(self.scroll()));
             holdStub(self);
           },
@@ -318,11 +295,7 @@ export function Dispatch() {
 
   return (
     <section ref={root} className={styles.section} data-surface="ink" aria-labelledby="dispatch-title">
-      <svg className={styles.map} aria-hidden="true">
-        <path className={styles.road} data-part="road" />
-        <path className={styles.route} data-part="route" />
-        <path className={styles.centre} data-part="centre" />
-      </svg>
+      <RoadMap />
 
       <div className={styles.opening} data-part="opening">
         <div className={styles.stage} data-part="stage">
@@ -341,7 +314,7 @@ export function Dispatch() {
       <ol className={styles.services}>
         {SERVICES.map(({ title, text, Visual }, i) => (
           <li key={title[0]} className={styles.service} data-part="service">
-            <span className={styles.marker} data-part="marker" aria-hidden="true" />
+            <RoadMarker className={styles.marker} />
             <div className={styles.copy}>
               <span className={styles.number} data-part="number" aria-hidden="true">
                 0{i + 1}
@@ -366,16 +339,7 @@ export function Dispatch() {
         ))}
       </ol>
 
-      <svg className={`${styles.map} ${styles.over}`} aria-hidden="true">
-        <g className={`${styles.rig} ${styles.whiteTruck}`} data-part="rig">
-          <g data-part="tractor">
-            <TopTractor />
-          </g>
-          <g data-part="trailer">
-            <TopTrailer />
-          </g>
-        </g>
-      </svg>
+      <RoadTruck />
     </section>
   );
 }
