@@ -59,6 +59,19 @@
   }
 }
 
+/* For a closing call to action, where it stands beside display type. */
+.button[data-size="large"] {
+  --height: 72px;
+  --pad: 32px;
+  font-size: var(--t-h3);
+}
+@media (max-width: 47.99rem) {
+  .button[data-size="large"] {
+    --height: 64px;
+    --pad: 24px;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     gap: 0;

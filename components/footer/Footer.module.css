@@ -1,0 +1,216 @@
+.footer {
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  /* Continues the white of the form behind the orange as it rises. */
+  background: var(--c-white);
+  overflow: clip;
+}
+
+/* --shoulder runs from 1, the rounded corner of the "n", to 0, a straight edge. */
+.field {
+  --shoulder: 0;
+  --letter: min(78vw, 30rem);
+  position: relative;
+  padding-top: var(--space-section-tight);
+  border-top-right-radius: calc(var(--shoulder) * min(62vw, 90svh));
+  overflow: clip;
+}
+.headline {
+  position: relative;
+  padding-inline: var(--edge);
+  font: 800 min(21.2vw, 26rem) / 0.86 var(--f-display);
+  letter-spacing: -0.05em;
+}
+.mask {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for letters that reach past the tight line height. */
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  /* Puts the first stem on the grid line. */
+  margin-left: -0.05em;
+  white-space: nowrap;
+}
+.mask + .mask .line {
+  margin-left: -0.02em;
+}
+.invitation {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-stack) var(--edge) 0;
+}
+.lead {
+  max-width: 22em;
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.action {
+  width: fit-content;
+  margin-top: var(--s-6);
+}
+
+/* The "n" and its truck. The window ends at the ground, which hides the letter until it has risen. */
+.window {
+  margin-top: var(--space-stack);
+  padding-right: var(--edge);
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.scene {
+  width: var(--letter);
+  height: auto;
+  margin-left: auto;
+  overflow: visible;
+}
+.letter {
+  fill: var(--c-ink);
+}
+
+/* The ground: the same black as the "n" that stands on it. */
+.ground {
+  position: relative;
+  display: grid;
+  /* Overlaps the letter, so no line of orange shows between them on fractional pixels. */
+  margin-top: -1px;
+  gap: var(--s-7);
+  padding: var(--space-stack) var(--edge) var(--s-6);
+}
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.wordmark {
+  width: 160px;
+  height: auto;
+}
+.description {
+  max-width: 21em;
+  margin-top: var(--s-4);
+  color: var(--text-muted);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.links,
+.social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* A line drawn from left to right, as in the navigation rules of design.md. */
+.link span {
+  padding-block: 2px;
+  background: linear-gradient(var(--c-sky), var(--c-sky)) 0 100% / 0 2px no-repeat;
+  transition: background-size var(--d-fast) var(--e-arrive);
+}
+.contact {
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+}
+.contact dl,
+.contact dd {
+  margin: 0;
+}
+.contact dl {
+  display: grid;
+  gap: var(--s-4);
+}
+.contact dt {
+  color: var(--text-muted);
+  font: 400 var(--t-small) / 1.45 var(--f-text);
+  letter-spacing: 0;
+}
+.contact dd,
+.contact .link {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.missing {
+  color: var(--c-orange);
+}
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+  color: var(--text-muted);
+  font: 400 var(--t-small) / 1.45 var(--f-text);
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-6);
+}
+.social .link {
+  font: 500 var(--t-ui) / 1.25 var(--f-text);
+  letter-spacing: 0;
+}
+
+@media (min-width: 48rem) {
+  .field {
+    --letter: min(38vw, 62svh, 44rem);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .headline {
+    font-size: min(21.2vw, 36svh, 26rem);
+  }
+  /* The text keeps to the left of the letter. */
+  .invitation {
+    max-width: calc(100% - var(--letter) - var(--edge) - var(--s-6));
+    margin-bottom: auto;
+    padding-right: 0;
+    padding-bottom: var(--s-8);
+  }
+  .action {
+    margin-top: var(--s-7);
+  }
+  .window {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+  }
+  .ground {
+    grid-template-columns: 1.4fr 1fr auto;
+    column-gap: var(--s-8);
+    padding-top: var(--s-9);
+  }
+  .legal {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover span {
+    background-size: 100% 2px;
+  }
+}
+.link:focus-visible span {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link span {
+    transition: none;
+  }
+}

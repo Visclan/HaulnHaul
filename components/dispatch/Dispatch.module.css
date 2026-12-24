@@ -297,3 +297,9 @@
   stroke: var(--c-control);
   stroke-width: 3;
 }
+
+/* A link to this section lands where the sky has closed and the headline still stands. */
+:global(html[data-intro="play"]) .section,
+:global(html[data-intro="rest"]) .section {
+  scroll-margin-top: -75svh;
+}

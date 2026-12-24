@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { RoadMap, RoadMarker, RoadTruck } from "@/components/route/Road";
 import { createRoad, type Point } from "@/components/route/createRoad";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
+import { site } from "@/lib/site";
 import styles from "./Dispatch.module.css";
 import { Loads, Trip, Yard } from "./Visuals";
 
@@ -294,7 +295,13 @@ export function Dispatch() {
   );
 
   return (
-    <section ref={root} className={styles.section} data-surface="ink" aria-labelledby="dispatch-title">
+    <section
+      ref={root}
+      id={site.dispatchId}
+      className={styles.section}
+      data-surface="ink"
+      aria-labelledby="dispatch-title"
+    >
       <RoadMap />
 
       <div className={styles.opening} data-part="opening">

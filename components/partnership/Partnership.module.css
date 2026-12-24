@@ -185,3 +185,15 @@
     transform: none;
   }
 }
+
+/* A link to this section lands where its headline has arrived. */
+:global(html[data-intro="play"]) .section,
+:global(html[data-intro="rest"]) .section {
+  scroll-margin-top: -14svh;
+}
+@media (min-width: 48rem) {
+  :global(html[data-intro="play"]) .section,
+  :global(html[data-intro="rest"]) .section {
+    scroll-margin-top: -30svh;
+  }
+}

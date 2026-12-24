@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { rollWheels } from "@/components/vehicles/rollWheels";
 import { TRUCKS } from "@/components/vehicles/Trucks";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
+import { site } from "@/lib/site";
 import styles from "./Partnership.module.css";
 
 /** Scroll distance of the change from hero to sky, in viewport heights. Part of .hold in Intro.module.css. */
@@ -152,7 +153,13 @@ export function Partnership() {
   return (
     <div ref={root}>
       <div className={styles.sky} data-part="sky" aria-hidden="true" />
-      <section className={styles.section} data-part="section" data-surface="sky" aria-labelledby="partnership-title">
+      <section
+        id={site.partnershipId}
+        className={styles.section}
+        data-part="section"
+        data-surface="sky"
+        aria-labelledby="partnership-title"
+      >
         <h2 id="partnership-title" className={styles.headline}>
           {HEADLINE.map((line, i) => (
             <span key={line} className={styles.mask}>
