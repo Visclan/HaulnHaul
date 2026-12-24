@@ -760,11 +760,11 @@ These apply until the owner changes them.
 
 Do not guess these.
 
-- Where the carrier form should deliver its details, and the phone or email to show if sending fails
+- Where the carrier form should deliver its details
 - The privacy policy that covers those details
 - Which carriers to focus on, such as owner-operators or fleets, and which equipment types
 - Exact services and areas covered
-- Phone, email, hours and business address
+- Business hours and social profiles
 - Registration details that apply, such as MC and USDOT numbers
 - Real figures, testimonials and client permissions
 - Existing logo files and photography

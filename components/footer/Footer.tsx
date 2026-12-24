@@ -10,7 +10,7 @@ import vehicles from "@/components/vehicles/vehicles.module.css";
 import { ROAD, WHEEL_RADIUS } from "@/components/vehicles/Wheel";
 import { N_PATH } from "@/lib/glyphs";
 import { gsap, useGSAP } from "@/lib/motion";
-import { showMissing, site } from "@/lib/site";
+import { callTo, mailTo, showMissing, site } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const HEADLINE = ["Ready to", "roll?"];
@@ -23,11 +23,12 @@ const LINKS = [
   { label: "Contact", href: `#${site.carrierFormId}` },
 ];
 
+const { email, phone, address } = site.contact;
 const CONTACT = [
-  { label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-  { label: "Phone", value: site.contact.phone, href: `tel:${site.contact.phone?.replace(/[^\d+]/g, "")}` },
-  { label: "Address", value: site.contact.address },
-].filter(({ value }) => value || showMissing);
+  { label: "Email", lines: email && [email], href: email && mailTo(email) },
+  { label: "Phone", lines: phone && [phone], href: phone && callTo(phone) },
+  { label: "Address", lines: address },
+].filter(({ lines }) => lines || showMissing);
 
 /** The truck in the units of the "n": the trailer's nose stands behind the right leg. */
 const TRUCK = { x: 519, scale: 0.99 };
@@ -197,18 +198,22 @@ export function Footer() {
         {CONTACT.length > 0 && (
           <address className={styles.contact}>
             <dl>
-              {CONTACT.map(({ label, value, href }) => (
+              {CONTACT.map(({ label, lines, href }) => (
                 <div key={label}>
                   <dt>{label}</dt>
                   <dd>
-                    {!value ? (
+                    {!lines ? (
                       <span className={styles.missing}>To be added</span>
                     ) : href ? (
                       <a href={href} className={styles.link}>
-                        <span>{value}</span>
+                        <span>{lines}</span>
                       </a>
                     ) : (
-                      value
+                      lines.map((line) => (
+                        <span key={line} className={styles.addressLine}>
+                          {line}{" "}
+                        </span>
+                      ))
                     )}
                   </dd>
                 </div>

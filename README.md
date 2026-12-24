@@ -24,4 +24,4 @@ npm run typecheck
 
 The carrier form sends its details as JSON to the address in the environment variable `CARRIER_FORM_WEBHOOK`. Until that is set, nothing can be delivered and the form tells the carrier so.
 
-The footer has no email, phone, address or social profiles yet. Add them in `lib/site.ts`.
+The footer has no social profiles yet. Add them, and change the contact details, in `lib/site.ts`.

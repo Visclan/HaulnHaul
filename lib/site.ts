@@ -9,9 +9,9 @@ export const site = {
   approachId: "approach",
   /** Real details only. A null is left off the site, and is marked as missing while showMissing is on. */
   contact: {
-    email: null as string | null,
-    phone: null as string | null,
-    address: null as string | null,
+    email: "Dispatch@haulnhaul.com" as string | null,
+    phone: "+1 (727) 590-3346" as string | null,
+    address: ["7901 4th St N", "St. Petersburg, FL 33702, USA"] as string[] | null,
   },
   /** Real profiles only, for example { name: "LinkedIn", href: "https://…" }. */
   social: [] as { name: string; href: string }[],
@@ -19,3 +19,6 @@ export const site = {
 
 /** Marks missing facts on the page: always in development, elsewhere with NEXT_PUBLIC_SHOW_MISSING=1. */
 export const showMissing = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SHOW_MISSING === "1";
+
+export const mailTo = (email: string) => `mailto:${email}`;
+export const callTo = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;

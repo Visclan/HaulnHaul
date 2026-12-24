@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
-import { site } from "@/lib/site";
+import { callTo, mailTo, site } from "@/lib/site";
 import {
   check,
   digits,
@@ -21,9 +21,10 @@ import styles from "./Carrier.module.css";
 
 const HEADLINE = ["Tell us", "what you run."];
 const SENT = ["Got it.", "Drive safe."];
+const { phone, email } = site.contact;
 const LAST = STEPS.length - 1;
 
-function Message({ id, children }: { id: string; children?: string }) {
+function Message({ id, children }: { id: string; children?: React.ReactNode }) {
   return (
     <span id={id} className={styles.message}>
       {children && (
@@ -39,7 +40,7 @@ function Message({ id, children }: { id: string; children?: string }) {
           >
             <path d="M10 2.5L18.5 17.5H1.5ZM10 8v4.5M10 14v1.6" />
           </svg>
-          {children}
+          <span>{children}</span>
         </>
       )}
     </span>
@@ -527,6 +528,13 @@ export function Carrier() {
                     {status === "failed" && (
                       <Message id="carrier-failure">
                         We could not send your details. Everything you entered is still here, so please try again.
+                        {phone && email && (
+                          <>
+                            {" "}
+                            You can also call <a href={callTo(phone)}>{phone}</a> or email{" "}
+                            <a href={mailTo(email)}>{email}</a>.
+                          </>
+                        )}
                       </Message>
                     )}
                   </p>
