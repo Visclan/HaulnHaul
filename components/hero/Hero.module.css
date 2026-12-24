@@ -21,10 +21,10 @@
 }
 
 .scene {
-  /* Trailer length. Two trailers, the bar and the paragraph share one screen. */
-  --w: min(108vw, 118svh, 110rem);
+  /* Trailer length. With its truck, a rig is 1.37 times as long. */
+  --w: min(77vw, 118svh);
   /* Where the lettering starts on the trailer, so that it lands on the page grid. */
-  --inset: 0.1;
+  --inset: 0.165;
   --top: 14svh;
   --clear: var(--s-7);
   --arch-w: 32vw;
@@ -41,7 +41,6 @@
   font: 800 1rem / 1 var(--f-display);
   letter-spacing: -0.035em;
 }
-/* The noses run off the screen, toward the tractors. */
 .first {
   margin-left: calc(var(--w) * var(--inset) * -1);
 }
@@ -85,8 +84,9 @@
   }
   /* The text sits beside the arch, in the space kept free under the trailers. */
   .scene {
-    --w: min(98vw, 118svh, 110rem);
-    --top: clamp(var(--s-4), 4svh, var(--s-8));
+    --w: min(70vw, 108svh);
+    --inset: 0.06;
+    --top: clamp(var(--s-4), 6svh, var(--s-9));
     --clear: 9rem;
     --arch-w: min(23vw, 22rem);
   }
@@ -104,13 +104,13 @@
     padding-top: var(--s-4);
   }
   .scene {
-    --w: 108svh;
-    --top: var(--s-3);
-    --clear: 6rem;
+    --w: 92svh;
+    --top: var(--s-2);
+    --clear: 5rem;
     --arch-top: var(--s-3);
   }
   .lead {
-    max-width: 44%;
+    max-width: 60%;
     padding-bottom: var(--s-4);
   }
 }

@@ -6,7 +6,7 @@ import styles from "./Hero.module.css";
 
 /**
  * The inside of the black "n". Its counter opens onto the sky from the preloader,
- * and two dry van trailers back in across it, one line of the headline on each.
+ * and two trucks pull dry van trailers in across it, one line of the headline on each.
  * The data-hero hooks are animated by Intro.
  */
 export function Hero() {
@@ -22,10 +22,10 @@ export function Hero() {
           <span className={styles.opening} data-hero="opening" />
         </div>
         <h1 id="hero-title" className={styles.headline}>
-          <Trailer tone="white" nose="left" className={styles.first} data-hero="line-1">
+          <Trailer tone="white" nose="right" className={styles.first} data-hero="line-1">
             You haul.
           </Trailer>{" "}
-          <Trailer tone="orange" nose="right" className={styles.second} data-hero="line-2">
+          <Trailer tone="orange" nose="left" className={styles.second} data-hero="line-2">
             We dispatch.
           </Trailer>
         </h1>

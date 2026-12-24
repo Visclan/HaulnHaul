@@ -25,7 +25,7 @@
   overflow: visible;
 }
 
-/* The road, from the edge of the screen to the back of the trailer. */
+/* The road, from the edge of the screen to the front bumper. The truck reaches 236 units past the trailer. */
 .trailer::before {
   content: "";
   position: absolute;
@@ -34,10 +34,10 @@
   background: var(--c-ink-muted);
 }
 .left::before {
-  inset-inline: -100vw 0;
+  inset-inline: calc(var(--w) * -236 / 636) -100vw;
 }
 .right::before {
-  inset-inline: 0 -100vw;
+  inset-inline: -100vw calc(var(--w) * -236 / 636);
 }
 
 .lettering {
@@ -50,10 +50,10 @@
   line-height: calc(var(--w) * 107 / 636);
   white-space: nowrap;
 }
-.left .lettering {
+.right .lettering {
   left: calc(var(--w) * var(--inset));
 }
-.right .lettering {
+.left .lettering {
   right: calc(var(--w) * var(--inset));
 }
 
@@ -86,6 +86,36 @@
 }
 .tapeBase {
   fill: var(--c-bone-muted);
+}
+.panel {
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: none;
+}
+.white .panel {
+  stroke: var(--c-bone-muted);
+}
+.glass {
+  fill: var(--c-ink-raised);
+}
+.glint {
+  fill: var(--c-ink-muted);
+}
+.mirrorEdge {
+  stroke: var(--c-control);
+  stroke-width: 1;
+  fill: none;
+}
+.lamp {
+  fill: var(--c-bone);
+  stroke: var(--c-control);
+  stroke-width: 0.8;
+}
+.brand {
+  fill: var(--c-ink);
+}
+.white .brandN {
+  fill: var(--c-orange);
 }
 .size {
   fill: var(--c-ink);
