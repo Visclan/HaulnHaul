@@ -19,6 +19,7 @@ npm run typecheck
 - `components/footer`: section 06, the closing call to action and the footer. Contact details and social profiles come from `lib/site.ts` and are left out while they are missing. Development builds, and builds with `NEXT_PUBLIC_SHOW_MISSING=1`, mark the gaps.
 - `components/route`: the road, its markers and the truck that draws it, shared by sections 03 and 04.
 - `lib/site.ts`: shared facts and link targets. "Talk to dispatch" leads to the section with the id `carrier-form`.
+- `app/sitemap.ts` and `app/robots.ts`: `/sitemap.xml` and `/robots.txt` for search engines. Add every new public page to the sitemap. Sections of the homepage are not separate pages, so they don't belong in it.
 
 ## Before launch
 

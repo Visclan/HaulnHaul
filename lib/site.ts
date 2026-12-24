@@ -20,5 +20,11 @@ export const site = {
 /** Marks missing facts on the page: always in development, elsewhere with NEXT_PUBLIC_SHOW_MISSING=1. */
 export const showMissing = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SHOW_MISSING === "1";
 
+/**
+ * The live address, without a trailing slash. Vercel supplies the production domain at build time,
+ * so after a custom domain is connected, the next production build uses it.
+ */
+export const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "haulnhaul.vercel.app"}`;
+
 export const mailTo = (email: string) => `mailto:${email}`;
 export const callTo = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
