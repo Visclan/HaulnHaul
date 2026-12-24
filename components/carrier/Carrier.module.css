@@ -248,6 +248,10 @@
 .failure .message {
   font-size: var(--t-ui);
 }
+.failure a {
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
 
 .tiles {
   display: grid;

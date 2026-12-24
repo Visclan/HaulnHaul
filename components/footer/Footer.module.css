@@ -141,6 +141,9 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
+.addressLine {
+  display: block;
+}
 .missing {
   color: var(--c-orange);
 }
@@ -192,12 +195,21 @@
     margin: 0;
   }
   .ground {
-    grid-template-columns: 1.4fr 1fr auto;
+    grid-template-columns: 1fr auto;
     column-gap: var(--s-8);
     padding-top: var(--s-9);
   }
+  .about,
   .legal {
     grid-column: 1 / -1;
+  }
+}
+@media (min-width: 62rem) {
+  .ground {
+    grid-template-columns: 1.4fr 1fr auto;
+  }
+  .about {
+    grid-column: auto;
   }
 }
 
