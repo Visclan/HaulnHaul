@@ -1,0 +1,531 @@
+.section {
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  --road: 18px;
+  /* Length of the truck with its trailer. */
+  --rig: 100%;
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+/* The orange scene, down to the ground the truck stands on. */
+.scene {
+  position: relative;
+  padding: var(--s-8) var(--edge) 0;
+  color: var(--c-ink);
+  background: var(--c-bone);
+}
+.field {
+  position: absolute;
+  inset: 0;
+}
+/* The centre line of the road, until the road has become the scene. */
+.centre {
+  --marker: calc(var(--road) * 1.9);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--edge) + var(--marker) / 2);
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(var(--c-ink) 0 14px, transparent 14px 28px);
+  opacity: 0;
+}
+
+/* As wide as the road, to be measured. */
+.ruler {
+  position: absolute;
+  width: var(--road);
+}
+
+.headline {
+  position: relative;
+  font: 800 min(14.2vw, 6rem) / 0.94 var(--f-display);
+  letter-spacing: -0.045em;
+}
+.mask {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for letters that reach past the tight line height. */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+.lead {
+  position: relative;
+  max-width: 21em;
+  margin-top: var(--s-5);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* The truck */
+.stage {
+  position: relative;
+  margin-top: var(--s-7);
+  scroll-margin-top: var(--s-5);
+}
+/* The ground, across the full width of the screen. */
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: var(--seam);
+  margin-left: -50vw;
+  background: var(--c-ink);
+}
+.rig {
+  position: relative;
+  width: var(--rig);
+}
+/* Rig.tsx decides what is on the road. Until it runs, one truck with a dry van. */
+.rig [data-rig]:not([data-rig="van"], [data-rig="tractor"]) {
+  visibility: hidden;
+}
+.lettering {
+  fill: var(--c-ink);
+  font: 800 64px var(--f-display);
+  letter-spacing: -0.03em;
+}
+.tarp {
+  fill: var(--c-ink-raised);
+}
+.folds {
+  stroke: var(--c-ink-muted);
+  stroke-width: 1.5;
+}
+.onTarp .lettering {
+  fill: var(--c-white);
+}
+.numbers {
+  fill: var(--c-ink);
+  font: 700 8.4px var(--f-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The form */
+.form {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-7) var(--edge) var(--space-section-tight);
+}
+.steps {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  flex: 1;
+}
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 700 var(--t-h2) / 1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: var(--s-4);
+  border: 1.5px solid var(--c-control);
+  font: 600 var(--t-ui) / 1 var(--f-text);
+  letter-spacing: 0;
+}
+[data-state="now"] .step {
+  color: var(--text);
+}
+[data-state="now"] .mark {
+  border-color: var(--c-orange);
+  border-top-right-radius: var(--shoulder-s);
+  background: var(--c-orange);
+}
+[data-state="done"] .mark {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.answers {
+  display: grid;
+  min-width: 0;
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  padding: 0 0 var(--s-5);
+  font: 700 var(--t-h2) / 1.08 var(--f-display);
+  letter-spacing: -0.02em;
+}
+/* One step at a time. They share one cell, so the page keeps its height. Without JavaScript all are shown. */
+:global(html[data-intro]) .fieldset {
+  grid-area: 1 / 1;
+}
+:global(html[data-intro]) .fieldset[data-current="false"] {
+  visibility: hidden;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pair {
+  display: grid;
+  gap: var(--s-5);
+}
+.label {
+  margin-bottom: var(--s-2);
+  font: 600 var(--t-ui) / 1.25 var(--f-text);
+}
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.hint {
+  margin-top: calc(var(--s-3) * -1);
+  color: var(--text-muted);
+  font: 400 var(--t-small) / 1.45 var(--f-text);
+}
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 var(--s-4);
+  border: 1.5px solid var(--c-control);
+  border-radius: 0;
+  background: var(--c-white);
+  color: var(--text);
+  font: 500 var(--t-ui) / 1.25 var(--f-text);
+  transition: border-color var(--d-fast) var(--e-arrive);
+}
+.input[aria-invalid] {
+  border-color: var(--c-error);
+}
+.input:focus-visible {
+  outline-offset: -1.5px;
+}
+
+.message {
+  display: flex;
+  gap: var(--s-2);
+  color: var(--c-error);
+  font: 500 var(--t-small) / 1.45 var(--f-text);
+}
+.message:not(:empty) {
+  margin-top: var(--s-2);
+}
+.message svg {
+  flex: none;
+}
+.failure .message {
+  font-size: var(--t-ui);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-2) var(--s-3);
+  border: 1.5px solid var(--c-control);
+  font: 500 var(--t-ui) / 1.25 var(--f-text);
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--e-arrive),
+    border-color var(--d-fast) var(--e-arrive);
+}
+.tile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--c-control);
+  color: var(--c-ink);
+}
+.box svg {
+  width: 18px;
+  opacity: 0;
+}
+.tile:has(:checked) {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+.tile:has(:checked) .box {
+  border-color: var(--c-orange);
+  background: var(--c-orange);
+}
+.tile:has(:checked) .box svg {
+  opacity: 1;
+}
+.tile:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+}
+.counter .input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.counter button {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  padding: 0;
+  border: 1.5px solid var(--c-control);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--e-arrive);
+}
+.counter button:first-child {
+  border-right: 0;
+}
+.counter button:last-child {
+  border-left: 0;
+}
+.counter button:disabled {
+  color: var(--c-control);
+  cursor: default;
+}
+.counter :focus-visible {
+  z-index: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  margin-top: var(--s-2);
+}
+.back {
+  min-height: 48px;
+  padding: 0 var(--s-2);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 var(--t-ui) / 1.25 var(--f-text);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The question about other equipment waits until it is needed. Its place is kept. */
+:global(html[data-intro]) .question[data-other="false"] {
+  visibility: hidden;
+}
+
+/* Confirmation */
+.done {
+  padding: var(--s-8) var(--edge) var(--space-section);
+}
+.thanks {
+  font: 700 var(--t-h1) / 1 var(--f-display);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.after {
+  max-width: 24em;
+  margin-top: var(--s-5);
+  color: var(--text-muted);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+}
+.nowrap {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hidden,
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On phones the steps are a row of numbers above the name of the current one. */
+@media (max-width: 74.99rem) {
+  .step {
+    font-size: 0;
+  }
+  .step::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    margin-left: var(--s-2);
+    background: var(--c-control);
+  }
+  .steps li:last-child {
+    flex: none;
+  }
+  .steps li:last-child .step::after {
+    display: none;
+  }
+  .mark {
+    margin: 0;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .section {
+    /* The width it had when it left section 04. */
+    --road: max(calc(min(13.2vw, 21svh) * 0.19), 18px);
+    --rig: min(74%, 100svh, 62rem);
+  }
+  .centre {
+    inset: 0 0 auto;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+    background: repeating-linear-gradient(90deg, var(--c-ink) 0 14px, transparent 14px 28px);
+  }
+  .scene {
+    padding-top: clamp(var(--s-6), 8svh, var(--s-9));
+  }
+  .lead {
+    max-width: none;
+  }
+  .stage {
+    margin-top: clamp(var(--s-5), 5svh, var(--s-8));
+  }
+  .headline {
+    font-size: min(9.2vw, 17svh, 10rem);
+  }
+  .headline .mask {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .headline .mask + .mask {
+    margin-left: 0.2em;
+  }
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiles.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+}
+
+@media (min-width: 75rem) {
+  .form {
+    grid-template-columns: 4fr 7fr;
+    column-gap: calc(var(--grid-gap) * 2 + 4vw);
+  }
+  .steps {
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .steps li {
+    flex: none;
+  }
+  .step {
+    width: auto;
+  }
+  /* The list of steps already names it. */
+  .legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .input:hover:not([aria-invalid]) {
+    border-color: var(--c-ink);
+  }
+  .counter button:hover:not(:disabled) {
+    background: var(--c-bone);
+  }
+  .step:hover {
+    color: var(--text);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .input,
+  .counter button {
+    transition: none;
+  }
+}
+
+/* Without JavaScript the form is one long page with one button. */
+:global(html:not([data-intro])) .form {
+  display: block;
+}
+:global(html:not([data-intro])) .steps,
+:global(html:not([data-intro])) .back,
+:global(html:not([data-intro])) .fieldset:not(:last-child) .actions {
+  display: none;
+}
+:global(html:not([data-intro])) .answers {
+  gap: var(--s-8);
+  max-width: 48rem;
+}
+:global(html:not([data-intro])) .legend {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}

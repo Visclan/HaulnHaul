@@ -571,7 +571,7 @@ A carrier visiting for the first time should learn what HaulnHaul does, that it 
 
 **Priorities, in order:** what we do, why you can rely on us, how it works, what to do next.
 
-- The primary action is "Talk to dispatch". It leads to a carrier details form (MC number, fleet size, fleet type, factoring and similar) in its own section, which the owner will brief later. That section must use the id `carrier-form`.
+- The primary action is "Talk to dispatch". It leads to a carrier details form (MC number, fleet size, fleet type, factoring and similar) in section 05. That section uses the id `carrier-form`.
 - One primary conversion runs through the whole site. A phone route is always available as well.
 - A contact action is reachable from every screen through the navigation, and appears in the page at least every three sections.
 - Write in plain, active sentences. Say what happens: "We book the load, handle the paperwork and check in along the way."
@@ -639,6 +639,7 @@ Do not add another framework, styling system or animation library without a genu
 ### Implementation
 
 - Server components by default. Put animation in small client components around the elements that need it.
+- Do not use `once: true` on ScrollTriggers. They play once by default, and GSAP fails if one removes itself while others are being set up.
 - Use `useGSAP` with a scope so that timelines and ScrollTriggers are cleaned up. Use `gsap.matchMedia()` for breakpoints and reduced motion.
 - Register plugins and eases in one shared module. Import motion tokens from one place.
 - Do not set React state on every frame or scroll event. Use refs, timelines and `quickTo`.
@@ -734,7 +735,8 @@ Update this table whenever a section is approved.
 | Hero | Ink | Two trucks pulling 53 ft dry van trailers, one rig white and one orange, each trailer carrying a line of the headline in ink, in front of a sky arch | 3, as the end of the preloader scene | Approved 24 December 2026 | Owner's choices: the headline is painted on dry van trailers with trucks in front, which drive in from each side and leave the same way; the primary button sits top right; the paragraph is Funnel Display 500 instead of Geist. The rigs are drawn to one scale, one unit to an inch, in `components/vehicles`, and their wheels turn by the distance travelled. The orange rig uses orange mixed with 18% ink for its seams and rails. |
 | 02 The partnership | Sky | Stepped ledger. Three-line headline, then three full-width lines with a chapter under each | 3 for the arch, 1 for the chapters | Approved 24 December 2026 | Follows the hero's level 3 directly, because the arch joins the two scenes at the owner's request. Orange on sky for the full stop, the numbers and the truck cabs; the text itself is always ink. Each chapter line is a road, and a truck drives in along it with its wheels turning: a reefer for 01, a flatbed for 02 and a box truck for 03 (owner's choice). They share the hero's drawing parts in `components/vehicles` and one scale, so the box truck is shorter. Descriptions are Funnel Display 500, as in the hero. |
 | 03 The dispatch experience | Ink | Route map seen from above. Four-line headline, then three services at the left, right and middle of the page, joined by one orange road | 3 | Approved 24 December 2026 | Follows section 02's level 3 at the owner's request. The headline runs to four lines so that each half of the sentence owns a side of the screen. Section 02's sky closes, by clip-path, into the headline's full stop, and the road starts there at the same width. The road is laid by `components/route/createRoad.ts` through the full stop and the markers, wherever the layout puts them. A truck draws it with the scroll and lights each marker. The stage is held for one viewport height; nothing else is pinned. Service numbers are sky, so orange belongs to the road. Descriptions are Funnel Display 500, as in the hero. |
-| 04 Every mile | Bone | Flush-left three-line headline on thin rules, then one photograph that runs off the right edge, framed by the road, with the supporting copy below | 1, with a scroll-linked horizon, road and photo drift | Built, awaiting approval | The black of section 03 ends in a curved horizon that flattens as the light surface rises. The road comes back from the edge where it left and bends around the photograph, concentric with its shoulder. "detail." is ink on an orange block, because orange text is not allowed on bone. The small labels say where each thing happens and make no claim. Descriptions are Funnel Display, as in the hero. Photograph source, license and edits are in `components/journey/CREDITS.md`. |
+| 04 Every mile | Bone | Flush-left three-line headline on thin rules, then one photograph that runs off the right edge, framed by the road, with the supporting copy below | 1, with a scroll-linked horizon, road and photo drift | Approved 24 December 2026 | The black of section 03 ends in a curved horizon that flattens as the light surface rises. The road comes back from the edge where it left and bends around the photograph, concentric with its shoulder. "detail." is ink on an orange block, because orange text is not allowed on bone. The small labels say where each thing happens and make no claim. Descriptions are Funnel Display, as in the hero. Photograph source, license and edits are in `components/journey/CREDITS.md`. |
+| 05 Carrier form | Orange over white | A one-line headline and the carrier's own truck on an orange field, standing on the ground line. Below the line, on white, the three steps at the left and their questions at the right | 2, with a scroll-linked opening | Built, awaiting approval | The road from section 04 returns and widens until it is the scene. The truck is put together from the answers: the equipment couples to the tractor, the company name is painted on the trailer, the MC and USDOT numbers go on the cab, and a second truck follows when there is more than one. It moves along the road with each step and drives off when the form is sent. It carries no HaulnHaul branding, because it is the carrier's truck. The form shows one step at a time in the same space, so the page keeps its height. |
 
 ---
 
@@ -756,7 +758,8 @@ These apply until the owner changes them.
 
 Do not guess these.
 
-- The final field list for the carrier form
+- Where the carrier form should deliver its details, and the phone or email to show if sending fails
+- The privacy policy that covers those details
 - Which carriers to focus on, such as owner-operators or fleets, and which equipment types
 - Exact services and areas covered
 - Phone, email, hours and business address

@@ -29,17 +29,17 @@ function Truck({
   );
 }
 
-const TRAILER_END = 640;
+export const TRAILER_END = 640;
 /** Left edge of the wordmark on the sleeper, once the drawing is turned. */
 const SLEEPER = TRAILER_END - TRACTOR_REACH + 41;
 
 const FLAKE = [0, 60, 120, 180, 240, 300];
 const RIBS = Array.from({ length: 25 }, (_, i) => 24 + i * 24);
 
-function Reefer() {
+/** Refrigerated trailer. `children` is what is painted on its side. */
+export function ReeferTrailer({ children }: { children?: React.ReactNode }) {
   return (
-    <Truck from={-TRACTOR_REACH} to={TRAILER_END} paint={<Brand x={SLEEPER} y={86} width={55.7} />}>
-      <Tractor />
+    <>
       <path d="M6 118H630V122H6Z" className={styles.frame} />
       {/* Fuel tank for the cooling unit, then the skirt */}
       <path d="M156 122H206V140Q206 146 200 146H162Q156 146 156 140Z" className={styles.steel} />
@@ -56,6 +56,21 @@ function Reefer() {
         />
         <path d="M12 113H622" className={styles.tapeBand} />
         <path d="M12 113H622" className={styles.tapeMarks} />
+        {children}
+      </g>
+      {/* Cooling unit on the nose */}
+      <path d="M0 8H-20Q-27 8 -27 15V74Q-27 88 -13 88H0Z" className={styles.cooler} />
+      <path d="M-22 18H-5M-22 24H-5M-22 30H-5M-22 36H-5M-22 42H-5" className={styles.vents} />
+      <path d="M-22 54H-5V76H-14Q-22 76 -22 68Z" className={styles.dark} />
+    </>
+  );
+}
+
+function Reefer() {
+  return (
+    <Truck from={-TRACTOR_REACH} to={TRAILER_END} paint={<Brand x={SLEEPER} y={86} width={55.7} />}>
+      <Tractor />
+      <ReeferTrailer>
         {/* Snowflake */}
         <g transform="translate(318 58)" className={styles.flake}>
           {FLAKE.map((turn) => (
@@ -66,11 +81,7 @@ function Reefer() {
             />
           ))}
         </g>
-      </g>
-      {/* Cooling unit on the nose */}
-      <path d="M0 8H-20Q-27 8 -27 15V74Q-27 88 -13 88H0Z" className={styles.cooler} />
-      <path d="M-22 18H-5M-22 24H-5M-22 30H-5M-22 36H-5M-22 42H-5" className={styles.vents} />
-      <path d="M-22 54H-5V76H-14Q-22 76 -22 68Z" className={styles.dark} />
+      </ReeferTrailer>
     </Truck>
   );
 }
@@ -78,49 +89,52 @@ function Reefer() {
 const BUNDLES = [26, 220, 414];
 const BOARDS = [5, 10, 15, 20, 25, 30, 35];
 
-function Flatbed() {
+/** Flatbed trailer. `children` is its load. */
+export function FlatbedTrailer({ children }: { children?: React.ReactNode }) {
   return (
-    <Truck from={-TRACTOR_REACH} to={TRAILER_END} paint={<Brand x={SLEEPER} y={86} width={55.7} />}>
-      <Tractor />
+    <>
       {/* Main beam and deck */}
       <path d="M0 108H636V116H470L440 126H150L120 118H0Z" className={styles.frame} />
       <RunningGear />
       <path d="M0 100H636V110H0Z" className={styles.deck} />
       <path d="M12 105H624" className={styles.tapeMarksOnDeck} />
       <path d="M0 44H6V100H0Z" className={styles.steel} />
-      {/* Strapped lumber, two bundles high */}
-      {BUNDLES.map((x) => (
-        <g key={x} transform={`translate(${x} 0)`}>
-          {[14, 57].map((y) => (
-            <g key={y} transform={`translate(0 ${y})`}>
-              <path d="M18 39H28V43H18ZM154 39H164V43H154Z" className={styles.dark} />
-              <rect width="182" height="39" className={styles.lumber} />
-              <path d={BOARDS.map((b) => `M0 ${b}H182`).join("")} className={styles.boards} />
-            </g>
-          ))}
-          <path d="M46 13V104M136 13V104" className={styles.strap} />
-        </g>
-      ))}
+      {children}
+    </>
+  );
+}
+
+function Flatbed() {
+  return (
+    <Truck from={-TRACTOR_REACH} to={TRAILER_END} paint={<Brand x={SLEEPER} y={86} width={55.7} />}>
+      <Tractor />
+      <FlatbedTrailer>
+        {/* Strapped lumber, two bundles high */}
+        {BUNDLES.map((x) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            {[14, 57].map((y) => (
+              <g key={y} transform={`translate(0 ${y})`}>
+                <path d="M18 39H28V43H18ZM154 39H164V43H154Z" className={styles.dark} />
+                <rect width="182" height="39" className={styles.lumber} />
+                <path d={BOARDS.map((b) => `M0 ${b}H182`).join("")} className={styles.boards} />
+              </g>
+            ))}
+            <path d="M46 13V104M136 13V104" className={styles.strap} />
+          </g>
+        ))}
+      </FlatbedTrailer>
     </Truck>
   );
 }
 
-const BOX_FROM = -122;
-const BOX_TO = 316;
+export const BOX_FROM = -122;
+export const BOX_TO = 316;
 const PANELS = Array.from({ length: 12 }, (_, i) => 24 + i * 24);
 
-/** A 26 ft straight truck: the box rides on the truck's own frame. */
-function BoxTruck() {
+/** A 26 ft straight truck: the box rides on the truck's own frame. Its nose is at BOX_FROM. */
+export function BoxTruckBody() {
   return (
-    <Truck
-      from={BOX_FROM}
-      to={BOX_TO}
-      paint={
-        <g className={styles.white}>
-          <Brand x={-62} y={74} width={196} />
-        </g>
-      }
-    >
+    <>
       <path d="M-100 120H306V129H-100Z" className={styles.frame} />
       <path d="M14 126H76V141Q76 147 70 147H20Q14 147 14 141Z" className={styles.steel} />
       <path d="M30 126V147M60 126V147" className={styles.skirtSeam} />
@@ -159,6 +173,22 @@ function BoxTruck() {
       <path d="M-34 57h6v2.5h-6z" className={styles.light} />
       <path d="M-109 144V142A25 25 0 0 1 -59 142V144Z" className={styles.dark} />
       <Wheel x={-84} />
+    </>
+  );
+}
+
+function BoxTruck() {
+  return (
+    <Truck
+      from={BOX_FROM}
+      to={BOX_TO}
+      paint={
+        <g className={styles.white}>
+          <Brand x={-62} y={74} width={196} />
+        </g>
+      }
+    >
+      <BoxTruckBody />
     </Truck>
   );
 }

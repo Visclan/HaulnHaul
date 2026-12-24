@@ -81,12 +81,13 @@ export function Journey() {
           },
         );
 
+        // No `once` on these triggers: they play once anyway, and GSAP fails if one removes itself while others are being set up.
         // Headline: each line rises from its rule.
         part("row").forEach((row, i) => {
           const scene = gsap
             .timeline({
               defaults: { duration: 0.8, ease: "arrive" },
-              scrollTrigger: { trigger: row, start: "top 84%", once: true },
+              scrollTrigger: { trigger: row, start: "top 84%" },
             })
             .from(part("rule", row), { scaleX: 0, duration: 1.2, ease: "travel" }, 0)
             .from(part("line", row), { yPercent: 115 }, 0.1)
@@ -98,7 +99,7 @@ export function Journey() {
 
         // Photograph: opens from its lower edge, then drifts inside its frame.
         gsap
-          .timeline({ scrollTrigger: { trigger: frame, start: "top 80%", once: true } })
+          .timeline({ scrollTrigger: { trigger: frame, start: "top 80%" } })
           .fromTo(
             part("shutter"),
             { clipPath: "inset(100% 0% 0% 0%)" },
@@ -122,7 +123,7 @@ export function Journey() {
             duration: 0.8,
             delay: i * 0.12,
             ease: "power2.out",
-            scrollTrigger: { trigger: copy, start: "top 82%", once: true },
+            scrollTrigger: { trigger: copy, start: "top 82%" },
           });
         });
 

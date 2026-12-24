@@ -256,7 +256,7 @@ export function Dispatch() {
           const scene = gsap
             .timeline({
               defaults: { duration: 0.8, ease: "arrive" },
-              scrollTrigger: { trigger: service, start: "top 78%", once: true },
+              scrollTrigger: { trigger: service, start: "top 78%" },
             })
             .from(part("number", service), { scale: 0.4, opacity: 0 }, 0)
             .from(part("text", service), { y: 24, opacity: 0, ease: "power2.out" }, 0.35);
