@@ -1,0 +1,407 @@
+.section {
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  --size: min(20vw, 21svh);
+  /* The road is as wide as the full stop it starts from. */
+  --road: max(calc(var(--size) * 0.19), 18px);
+  --marker: calc(var(--road) * 1.9);
+  /* Room for a bend above and below each straight. */
+  --gap: calc(var(--space-section) * 1.5);
+  position: relative;
+  overflow: clip;
+}
+
+/* Carries section 02's sky over the join, which may fall between two pixels. */
+:global(html[data-intro="play"]) .section,
+:global(html[data-intro="rest"]) .section {
+  background: linear-gradient(var(--c-sky) 2px, var(--surface) 0);
+}
+
+/* The map lies under the text, the truck over the markers. */
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+.over {
+  z-index: 2;
+}
+.road,
+.route {
+  stroke-width: var(--road);
+}
+.road {
+  stroke: var(--c-ink-raised);
+}
+.route {
+  stroke: var(--c-orange);
+}
+.centre {
+  stroke: var(--c-ink);
+  stroke-width: 2px;
+  stroke-dasharray: 14 14;
+}
+.rig {
+  opacity: 0;
+}
+
+/* Opening */
+/* The start of the road, while the stage is held and the map scrolls beneath it. Placed by Dispatch.tsx. */
+.stub {
+  position: absolute;
+  left: -100vw;
+  bottom: 0;
+  width: var(--road);
+  margin-left: calc(var(--road) / -2);
+  background: var(--c-ink-raised);
+  visibility: hidden;
+}
+.opening {
+  position: relative;
+}
+:global(html[data-intro="play"]) .opening,
+:global(html[data-intro="rest"]) .opening {
+  height: 200vh;
+  height: 200svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+.headline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-inline: var(--edge);
+  font: 800 var(--size) / 0.86 var(--f-display);
+  letter-spacing: -0.045em;
+}
+.headline .mask:nth-child(n + 3) .line {
+  margin-left: auto;
+}
+.loads {
+  color: var(--c-orange);
+}
+.stopMark {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-left: 0.07em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--c-sky);
+  color: transparent;
+  line-height: 0.19em;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+:global(html[data-intro="play"]) .sky,
+:global(html[data-intro="rest"]) .sky {
+  visibility: visible;
+}
+.sky .loads {
+  color: inherit;
+}
+
+.mask {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for letters that reach past the tight line height. */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+/* Services */
+.services {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: var(--gap) var(--edge);
+  list-style: none;
+}
+.service {
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  column-gap: var(--s-5);
+}
+.service + .service {
+  margin-top: var(--gap);
+}
+
+.marker {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  width: var(--marker);
+  height: var(--marker);
+  /* Level with the middle of the number. */
+  margin-top: calc(var(--t-display-1) * 0.42 - var(--marker) / 2);
+  border: calc(var(--marker) * 0.13) solid var(--c-control);
+  border-radius: 50%;
+  background: var(--c-ink);
+  transition:
+    transform var(--d-base) var(--e-arrive),
+    border-color var(--d-fast) var(--e-arrive);
+}
+.marker::before,
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--c-sky);
+  transform: scale(0);
+  transition: transform var(--d-base) var(--e-arrive);
+}
+/* One ring that opens and is gone when the truck arrives. */
+.marker::after {
+  inset: -16%;
+  border: 3px solid var(--c-sky);
+  background: none;
+  opacity: 0;
+}
+.marker[data-on] {
+  border-color: var(--c-white);
+}
+.marker[data-on]::before {
+  transform: scale(1);
+}
+.marker[data-on]::after {
+  animation: arrive var(--d-cinematic) var(--e-arrive);
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.copy {
+  grid-row: 1;
+  grid-column: 2;
+}
+.number {
+  display: block;
+  width: fit-content;
+  color: var(--c-sky);
+  font: 800 var(--t-display-1) / 0.84 var(--f-display);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 0 100%;
+}
+.title {
+  margin-top: var(--s-5);
+  font: 800 min(var(--t-display-2), 11vw) / 0.94 var(--f-display);
+  letter-spacing: -0.035em;
+  transition: transform var(--d-base) var(--e-arrive);
+}
+.text {
+  max-width: 21em;
+  margin-top: var(--s-5);
+  color: var(--text-muted);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.visual {
+  grid-row: 2;
+  grid-column: 2;
+  max-width: 26rem;
+  margin-top: var(--s-7);
+}
+.visual svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 48rem) {
+  .section {
+    --size: min(13.2vw, 21svh);
+  }
+  .service {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+  .copy {
+    grid-column: 2 / 6;
+  }
+  .visual {
+    grid-row: 1;
+    grid-column: 6 / -1;
+    align-self: end;
+    max-width: none;
+    margin-top: 0;
+  }
+  .service:nth-child(2) .marker {
+    grid-column: -2;
+    justify-self: end;
+  }
+  .service:nth-child(2) .copy {
+    grid-column: 3 / 8;
+  }
+  .service:nth-child(2) .visual {
+    grid-row: 2;
+    grid-column: 3 / 7;
+    margin-top: var(--s-7);
+  }
+  .service:nth-child(3) .marker {
+    grid-column: 4;
+  }
+  .service:nth-child(3) .copy {
+    grid-column: 5 / -1;
+  }
+  .service:nth-child(3) .visual {
+    grid-column: 1 / 4;
+  }
+}
+
+@media (min-width: 75rem) {
+  .copy {
+    grid-column: 2 / 8;
+  }
+  .visual {
+    grid-column: 8 / -1;
+  }
+  .service:nth-child(2) .copy {
+    grid-column: 6 / 12;
+  }
+  .service:nth-child(2) .visual {
+    grid-row: 1;
+    grid-column: 1 / 5;
+    margin-top: 0;
+  }
+  .service:nth-child(3) .marker {
+    grid-column: 5;
+  }
+  .service:nth-child(3) .copy {
+    grid-column: 6 / -1;
+  }
+  .service:nth-child(3) .visual {
+    grid-column: 1 / 5;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover .title {
+    transform: translateX(var(--s-4));
+  }
+  .service:hover .marker {
+    transform: scale(1.18);
+  }
+  .service:hover .marker::before {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .marker,
+  .marker::before {
+    transition: none;
+  }
+  .marker[data-on]::after {
+    animation: none;
+  }
+  .service:hover .title,
+  .service:hover .marker {
+    transform: none;
+  }
+}
+
+/* Drawings */
+.whiteTruck {
+  --paint: var(--c-white);
+  --line: var(--c-bone-muted);
+}
+.orangeTruck {
+  --paint: var(--c-orange);
+  --line: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
+}
+.greyTruck {
+  --paint: var(--c-rule-dark);
+  --line: var(--c-ink-muted);
+}
+.body {
+  fill: var(--paint);
+}
+.ribs {
+  stroke: var(--line);
+  stroke-width: 4;
+  fill: none;
+}
+.chassis {
+  fill: var(--c-ink-muted);
+}
+.glass {
+  fill: var(--c-ink);
+}
+
+.pallet rect {
+  fill: var(--c-rule-dark);
+}
+.pallet path {
+  stroke: var(--c-ink-muted);
+  stroke-width: 3;
+}
+.found rect {
+  fill: var(--c-orange);
+}
+.found path {
+  stroke: var(--c-ink);
+  stroke-width: 3;
+}
+.finder {
+  stroke: var(--c-sky);
+  stroke-width: 6;
+  fill: none;
+}
+.building {
+  fill: var(--c-rule-dark);
+}
+.roof {
+  stroke: var(--c-ink-muted);
+  stroke-width: 3;
+}
+.lane {
+  stroke: var(--c-control);
+  stroke-width: 4;
+  stroke-dasharray: 12 12;
+}
+.laneDone {
+  stroke: var(--c-orange);
+  stroke-width: 6;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 32;
+}
+.stop {
+  fill: var(--c-sky);
+}
+.label {
+  fill: var(--c-bone-muted);
+  font: 500 24px var(--f-display);
+}
+.bay {
+  stroke: var(--c-control);
+  stroke-width: 3;
+}
