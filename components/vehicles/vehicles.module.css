@@ -159,3 +159,55 @@
 .dark {
   fill: var(--c-ink);
 }
+
+.truck {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cooler {
+  fill: var(--c-bone);
+  stroke: var(--c-bone-muted);
+  stroke-width: 1;
+}
+.vents {
+  stroke: var(--c-control);
+  stroke-width: 2.5;
+}
+.flake {
+  stroke: var(--c-sky);
+  stroke-width: 6;
+  stroke-linecap: square;
+  fill: none;
+}
+.deck {
+  fill: var(--c-ink-raised);
+}
+.tapeMarksOnDeck {
+  stroke: var(--c-orange);
+  stroke-width: 3;
+  stroke-dasharray: 11 7;
+}
+.lumber {
+  fill: var(--c-bone);
+}
+.boards {
+  stroke: var(--c-bone-muted);
+  stroke-width: 1.2;
+}
+.strap {
+  stroke: var(--c-ink);
+  stroke-width: 4;
+}
+
+/* A parent may set --nudge, a small extra turn for when it shifts the vehicle on hover. */
+.nudge {
+  transform: rotate(var(--nudge, 0rad));
+  transition: transform var(--d-base) var(--e-arrive);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    transition: none;
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { rollWheels } from "@/components/hero/rollWheels";
+import { rollWheels } from "@/components/vehicles/rollWheels";
+import { TRUCKS } from "@/components/vehicles/Trucks";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import styles from "./Partnership.module.css";
 
@@ -10,16 +11,19 @@ const LEAVE = 1;
 
 const HEADLINE = ["You drive.", "We make", "it count"];
 
-const CHAPTERS = [
+const CHAPTERS: { truck: keyof typeof TRUCKS; title: string[]; text: string }[] = [
   {
+    truck: "reefer",
     title: ["Find", "the loads"],
     text: "We help connect carriers with freight opportunities that fit their operations.",
   },
   {
+    truck: "flatbed",
     title: ["Handle", "the details"],
     text: "We coordinate dispatch and load arrangements to simplify the process for carriers.",
   },
   {
+    truck: "box",
     title: ["Keep", "you moving"],
     text: "We help keep your operation organized so you can focus on what matters most: driving.",
   },
@@ -38,7 +42,8 @@ export function Partnership() {
       const part = (name: string, within: ParentNode = scope) =>
         gsap.utils.toArray<HTMLElement>(within.querySelectorAll(`[data-part="${name}"]`));
       const hero = document.getElementById("hero")!;
-      const heroPart = (name: string) => gsap.utils.toArray<HTMLElement>(hero.querySelectorAll(`[data-hero="${name}"]`));
+      const heroPart = (name: string) =>
+        gsap.utils.toArray<HTMLElement>(hero.querySelectorAll(`[data-hero="${name}"]`));
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -73,7 +78,8 @@ export function Partnership() {
         };
 
         // The hero trailers leave the way they came. xPercent, because Intro owns their x.
-        const travel = (sign: number) => (_: number, line: HTMLElement) => ((sign * 1.1 * window.innerWidth) / line.offsetWidth) * 100;
+        const travel = (sign: number) => (_: number, line: HTMLElement) =>
+          ((sign * 1.1 * window.innerWidth) / line.offsetWidth) * 100;
 
         const change = gsap.timeline({
           defaults: { ease: "none" },
@@ -100,17 +106,21 @@ export function Partnership() {
           change.from(line, { yPercent: 115, duration: 0.3, ease: "power3.out" }, 0.78 + i * 0.08);
         });
 
-        // Chapters: the load drives in, laying the line behind it, and stops at the title.
+        // Chapters: the road runs out ahead of a truck, which drives in and stops above the title.
         part("chapter").forEach((chapter) => {
-          const [load] = part("load", chapter);
+          const [truck] = part("truck", chapter);
           const chapterTop = () => chapter.getBoundingClientRect().top + window.scrollY;
           // Never before the sky fills the screen, and always finished by the end of the page.
           const start = () => Math.max(chapterTop() - 0.92 * window.innerHeight, top() - 0.1 * height());
           const end = () =>
-            Math.min(Math.max(chapterTop() - 0.48 * window.innerHeight, start() + 0.35 * height()), ScrollTrigger.maxScroll(window));
+            Math.min(
+              Math.max(chapterTop() - 0.48 * window.innerHeight, start() + 0.35 * height()),
+              ScrollTrigger.maxScroll(window),
+            );
           const scene = gsap
             .timeline({
               defaults: { ease: "none" },
+              onUpdate: () => rollWheels([truck]),
               scrollTrigger: {
                 start,
                 end,
@@ -118,10 +128,14 @@ export function Partnership() {
                 invalidateOnRefresh: true,
               },
             })
-            .from(part("rule", chapter), { scaleX: 0, duration: 1, ease: "power2.out" }, 0)
+            .from(part("rule", chapter), { scaleX: 0, duration: 0.65, ease: "power2.out" }, 0)
             .from(
-              load,
-              { x: () => -(load.offsetLeft + chapter.getBoundingClientRect().left + load.offsetWidth), duration: 0.8, ease: "power2.out" },
+              truck,
+              {
+                x: () => -(truck.offsetLeft + chapter.getBoundingClientRect().left + truck.offsetWidth),
+                duration: 0.8,
+                ease: "power2.out",
+              },
               0,
             )
             .from(part("number", chapter), { yPercent: 105, duration: 0.5, ease: "power3.out" }, 0.15)
@@ -150,33 +164,43 @@ export function Partnership() {
           ))}
         </h2>
         <ol className={styles.chapters}>
-          {CHAPTERS.map(({ title, text }, i) => (
-            <li key={title[0]} className={styles.chapter} data-part="chapter">
-              <span className={styles.rule} data-part="rule" />
-              <span className={styles.load} data-part="load">
-                <span className={styles.loadBody} />
-              </span>
-              <span className={`${styles.mask} ${styles.number}`} aria-hidden="true">
-                <span className={styles.line} data-part="number">
-                  0{i + 1}
+          {CHAPTERS.map(({ truck, title, text }, i) => {
+            const { Drawing, length } = TRUCKS[truck];
+            return (
+              <li key={title[0]} className={styles.chapter} data-part="chapter">
+                <span className={styles.rule} data-part="rule" />
+                <div
+                  className={styles.truck}
+                  data-part="truck"
+                  data-length={length}
+                  style={{ "--length": length } as React.CSSProperties}
+                >
+                  <div className={styles.shift}>
+                    <Drawing />
+                  </div>
+                </div>
+                <span className={`${styles.mask} ${styles.number}`} aria-hidden="true">
+                  <span className={styles.line} data-part="number">
+                    0{i + 1}
+                  </span>
                 </span>
-              </span>
-              <div className={styles.body}>
-                <h3 className={styles.title}>
-                  {title.map((line) => (
-                    <span key={line} className={styles.mask}>
-                      <span className={styles.line} data-part="title">
-                        {line}{" "}
+                <div className={styles.body}>
+                  <h3 className={styles.title}>
+                    {title.map((line) => (
+                      <span key={line} className={styles.mask}>
+                        <span className={styles.line} data-part="title">
+                          {line}{" "}
+                        </span>
                       </span>
-                    </span>
-                  ))}
-                </h3>
-                <p className={styles.text} data-part="text">
-                  {text}
-                </p>
-              </div>
-            </li>
-          ))}
+                    ))}
+                  </h3>
+                  <p className={styles.text} data-part="text">
+                    {text}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
     </div>

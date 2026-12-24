@@ -1,4 +1,4 @@
-import styles from "./Trailer.module.css";
+import styles from "./vehicles.module.css";
 import { Wheel } from "./Wheel";
 
 /** How far the bumper stands ahead of the trailer's nose, in inches. */

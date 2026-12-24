@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { HAUL_PATH, N, N_PATH } from "@/lib/glyphs";
-import { rollWheels } from "@/components/hero/rollWheels";
+import { rollWheels } from "@/components/vehicles/rollWheels";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import { INTRO_SEEN_KEY } from "./mode";
 import { lockPage } from "./lockPage";

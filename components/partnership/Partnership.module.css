@@ -65,24 +65,21 @@
   margin-top: var(--space-section-tight);
 }
 
-.load {
+/* --scale is pixels per inch, the same for all three trucks. */
+.truck {
   grid-row: 1;
   grid-column: var(--start) / -1;
   justify-self: start;
+  width: calc(var(--length) * var(--scale) * 1px);
   margin-bottom: var(--s-6);
 }
-.loadBody {
-  display: block;
-  width: 56px;
-  height: 32px;
-  border-radius: 0 var(--shoulder-s) 0 0;
-  background: var(--c-orange);
+.shift {
   transition: transform var(--d-base) var(--e-arrive);
 }
-/* Runs the full width of the screen, just under the load. */
+/* The road, across the full width of the screen. The wheels stand 162 inches below the top of the truck. */
 .rule {
   position: absolute;
-  top: 32px;
+  top: calc(162px * var(--scale));
   left: 50%;
   width: 100vw;
   height: var(--seam);
@@ -117,21 +114,19 @@
   text-wrap: pretty;
 }
 
-/* The load stops further along the line with each chapter. */
 .chapter {
+  --scale: 0.32;
   --start: 1;
 }
-.chapter:nth-child(2) {
-  --start: 2;
-}
-.chapter:nth-child(3) {
-  --start: 3;
+@media (min-width: 24rem) {
+  .chapter {
+    --scale: 0.39;
+  }
 }
 
 @media (min-width: 48rem) {
-  .chapter,
-  .chapter:nth-child(2),
-  .chapter:nth-child(3) {
+  .chapter {
+    --scale: 0.48;
     --start: 4;
   }
   .number,
@@ -158,6 +153,9 @@
   }
 }
 @media (min-width: 85rem) {
+  .chapter {
+    --scale: 0.6;
+  }
   .chapter:nth-child(2) {
     --start: 6;
   }
@@ -170,18 +168,20 @@
   .chapter:hover .title {
     transform: translateX(var(--s-4));
   }
-  .chapter:hover .loadBody {
-    transform: translateX(var(--s-7));
+  .chapter:hover .shift {
+    --nudge: calc(-1rad * 48 / (20 * var(--scale)));
+    transform: translateX(48px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .title,
-  .loadBody {
+  .shift {
     transition: none;
   }
   .chapter:hover .title,
-  .chapter:hover .loadBody {
+  .chapter:hover .shift {
+    --nudge: 0rad;
     transform: none;
   }
 }

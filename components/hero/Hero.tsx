@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { HeadlineRig } from "@/components/vehicles/HeadlineRig";
 import { site } from "@/lib/site";
-import { Trailer } from "./Trailer";
 import styles from "./Hero.module.css";
 
 /**
@@ -22,12 +22,12 @@ export function Hero() {
           <span className={styles.opening} data-hero="opening" />
         </div>
         <h1 id="hero-title" className={styles.headline}>
-          <Trailer tone="white" nose="right" className={styles.first} data-hero="line-1">
+          <HeadlineRig tone="white" nose="right" className={styles.first} data-hero="line-1">
             You haul.
-          </Trailer>{" "}
-          <Trailer tone="orange" nose="left" className={styles.second} data-hero="line-2">
+          </HeadlineRig>{" "}
+          <HeadlineRig tone="orange" nose="left" className={styles.second} data-hero="line-2">
             We dispatch.
-          </Trailer>
+          </HeadlineRig>
         </h1>
       </div>
       <p className={styles.lead} data-hero="follow">
