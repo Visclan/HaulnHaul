@@ -507,7 +507,7 @@ The button is a small coupling: a label block and an arrow block separated by a 
 | Loading | Label becomes "Sending…", the width stays fixed, repeat clicks are blocked |
 | Disabled | Avoid. Let people submit, then explain what is missing. |
 
-Labels name the action: "Get a quote", "Talk to dispatch". Never "Learn more" or "Submit". Use one primary button per section.
+Labels name the action, for example "Talk to dispatch". Never "Learn more" or "Submit". Use one primary button per section.
 
 ### Navigation
 
@@ -549,7 +549,7 @@ One quote at a time, set large in Display 700, with full name, role and company.
 - Forms sit on white or bone. On any other surface, place them in a white panel.
 - Labels stay visible above fields. Placeholders never replace labels.
 - Fields are 56px tall, square, with a 1.5px `--c-control` border and 16px text so mobile browsers do not zoom.
-- Ask only for what is needed to reply. Mark optional fields. Group long quote requests into steps with visible progress.
+- Ask only for what is needed to reply. Mark optional fields. Group long forms into steps with visible progress.
 - Use correct input types and autocomplete values. Validate on leaving a field, then again on submission.
 - Errors appear under the field with an icon and an instruction, linked by `aria-describedby`. On failed submission, focus moves to the first error and all entered data is kept.
 - Success replaces the form with a clear confirmation and says what happens next. Failure offers a phone number or email.
@@ -562,14 +562,16 @@ An ink surface with one closing invitation, contact details, navigation, legal l
 
 ## 11. Content and conversion
 
-A first-time visitor should learn what HaulnHaul does, who it is for and how to make contact from the hero alone.
+**The site is mainly for carriers:** the trucking companies and drivers who would use HaulnHaul's dispatch services. Speak to them first. Any content for shippers is secondary and must not compete with the carrier message or action.
+
+A carrier visiting for the first time should learn what HaulnHaul does, that it is for them and how to make contact from the hero alone. Assume many will arrive on a phone, between other tasks: keep calls one tap away and answers short.
 
 **Priorities, in order:** what we do, why you can rely on us, how it works, what to do next.
 
 - One primary conversion runs through the whole site. A phone route is always available as well.
 - A contact action is reachable from every screen through the navigation, and appears in the page at least every three sections.
 - Write in plain, active sentences. Say what happens: "We book the load, handle the paperwork and check in along the way."
-- Explain industry terms on first use where a shipper or new carrier might not know them.
+- Use the trade terms carriers use, and explain one on first use where a new carrier might not know it.
 - Avoid empty claims: "seamless solutions", "world-class", "unleash", "next-level", "your trusted partner".
 - Never invent clients, numbers, certifications, coverage areas, awards or availability such as "24/7". Mark missing facts clearly in development and block release until they are supplied or removed.
 - If a creative idea makes a service harder to understand, change the idea.
@@ -746,8 +748,8 @@ These apply until the owner changes them.
 
 Do not guess these.
 
-- Primary audience: carriers and owner-operators, shippers, or both
-- The main action: quote request, carrier sign-up or phone call
+- The main action for carriers: sign-up form, phone call or something else
+- Which carriers to focus on, such as owner-operators or fleets, and which equipment types
 - Exact services and areas covered
 - Phone, email, hours and business address
 - Registration details that apply, such as MC and USDOT numbers
