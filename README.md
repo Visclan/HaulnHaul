@@ -11,4 +11,4 @@ npm run typecheck
 
 - `components/intro`: preloader and scroll blackout. It plays once per browser session. To see it again, open a new tab or clear session storage.
 - `components/hero`: the first screen after the blackout.
-- `lib/site.ts`: business facts. `dispatchHref` is empty, so the main button does nothing until it is set.
+- `lib/site.ts`: shared facts and link targets. "Talk to dispatch" leads to the section with the id `carrier-form`, which is not built yet.

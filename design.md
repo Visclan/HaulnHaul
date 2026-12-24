@@ -134,7 +134,7 @@ The rules that follow from this:
 1. **Text on orange or sky is always ink.** White text on orange is never allowed, including on buttons.
 2. **Orange text is allowed only on ink.** To emphasize a word on a light surface, set ink text on an orange block.
 3. The orange "n" in the wordmark is exempt as part of a logo. The wordmark always has an accessible name.
-4. The orange "n" on sky appears only in the preloader, at a size where its shape is unmistakable.
+4. Orange on sky appears only in the preloader "n" and the hero headline, both at very large sizes. The hero headline is an owner-approved exception to the contrast target.
 
 ### Surfaces
 
@@ -571,6 +571,7 @@ A carrier visiting for the first time should learn what HaulnHaul does, that it 
 
 **Priorities, in order:** what we do, why you can rely on us, how it works, what to do next.
 
+- The primary action is "Talk to dispatch". It leads to a carrier details form (MC number, fleet size, fleet type, factoring and similar) in its own section, which the owner will brief later. That section must use the id `carrier-form`.
 - One primary conversion runs through the whole site. A phone route is always available as well.
 - A contact action is reachable from every screen through the navigation, and appears in the page at least every three sections.
 - Write in plain, active sentences. Say what happens: "We book the load, handle the paperwork and check in along the way."
@@ -730,7 +731,7 @@ Update this table whenever a section is approved.
 | Section | Surface | Composition | Motion level | Status | Approved exceptions |
 |---|---|---|---|---|---|
 | Preloader | Orange, sky, ink | Section 8 | 3 | Built, awaiting approval | One 1.5% overshoot as the "n" recovers from the squeeze, for the soft physical response in the owner's concept |
-| Hero | Ink | Full field. Two-line headline across the grid, crossed by a sky arch | 3, as the end of the preloader scene | Built, awaiting approval | Proposed: "We dispatch." is sized to fill the page grid, which can exceed `--t-mega` |
+| Hero | Ink | Full field. Two-line headline across the grid, crossed by a sky arch | 3, as the end of the preloader scene | Design and wording approved 24 December 2026. Later changes awaiting review | Owner's choices: the headline turns orange, not ink, where it crosses the sky; the primary button sits top right; the paragraph is Funnel Display 500 instead of Geist. "We dispatch." is sized to fill the page grid, which can exceed `--t-mega`. |
 
 ---
 
@@ -752,7 +753,7 @@ These apply until the owner changes them.
 
 Do not guess these.
 
-- The main action for carriers: sign-up form, phone call or something else
+- The final field list for the carrier form
 - Which carriers to focus on, such as owner-operators or fleets, and which equipment types
 - Exact services and areas covered
 - Phone, email, hours and business address

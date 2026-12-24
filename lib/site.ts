@@ -1,8 +1,9 @@
-/**
- * Business facts. Leave a value null until the owner supplies it: never guess.
- */
+/** Facts and link targets shared across the site. Never guess a business fact. */
 export const site = {
   name: "HaulnHaul",
-  /** Where the main button leads, for example "tel:+15551234567". */
-  dispatchHref: null as string | null,
+  /**
+   * id of the carrier details form (MC number, fleet size and type, factoring and so on).
+   * That section is not built yet. Give it this id and every "Talk to dispatch" button leads to it.
+   */
+  carrierFormId: "carrier-form",
 };

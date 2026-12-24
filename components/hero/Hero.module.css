@@ -9,17 +9,20 @@
   overflow: clip;
 }
 
-.brand {
-  padding: var(--s-5) var(--edge) 0;
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--edge) 0;
 }
 .wordmark {
-  width: 128px;
+  width: 112px;
   height: auto;
 }
 
 .scene {
   /* Room kept free under the headline. */
-  --clear: 14rem;
+  --clear: 10rem;
   display: grid;
   flex: 1;
 }
@@ -45,29 +48,24 @@
   /* Level with the capitals of the first line. */
   --arch-top: calc(var(--top) + var(--size) * 0.11);
   background: var(--c-sky);
-  color: var(--c-ink);
+  color: var(--c-orange);
   clip-path: inset(
     calc(100% - (100% - var(--arch-top)) * var(--rise)) var(--edge) 0 calc(100% - var(--edge) - var(--arch-w)) round
       calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
   );
 }
 
-.foot {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-5);
-  padding: var(--s-6) var(--edge) var(--s-6);
-}
 .lead {
-  max-width: 26em;
-  color: var(--text-muted);
-  font-size: var(--t-lead);
-  line-height: 1.4;
+  max-width: 21em;
+  margin-inline: var(--edge);
+  padding-block: var(--s-6);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
 @media (min-width: 48rem) {
-  .brand {
+  .bar {
     padding-top: var(--s-6);
   }
   .wordmark {
@@ -75,7 +73,7 @@
   }
   /* The text sits beside the arch, in the space kept free under the headline. */
   .scene {
-    --clear: 14rem;
+    --clear: 10rem;
   }
   .headline {
     --top: clamp(var(--s-6), 9svh, var(--s-9));
@@ -83,11 +81,11 @@
   .sky {
     --arch-w: min(23vw, 22rem);
   }
-  .foot {
+  .lead {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 60%;
+    max-width: min(21em, 55%);
     padding-bottom: var(--s-7);
   }
 }
@@ -99,18 +97,17 @@
   }
 }
 @media (min-width: 48rem) and (max-height: 32rem) {
-  .brand {
+  .bar {
     padding-top: var(--s-4);
   }
   .scene {
-    --clear: 10rem;
+    --clear: 7rem;
   }
   .headline {
     --size: 21svh;
     --top: var(--s-4);
   }
-  .foot {
-    gap: var(--s-4);
+  .lead {
     padding-bottom: var(--s-5);
   }
 }

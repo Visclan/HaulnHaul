@@ -1,4 +1,6 @@
 .button {
+  --height: 56px;
+  --pad: 26px;
   display: inline-flex;
   gap: var(--seam);
   padding: 0;
@@ -17,19 +19,33 @@
 .arrow {
   display: flex;
   align-items: center;
-  height: 56px;
+  height: var(--height);
+  white-space: nowrap;
   background: var(--action);
 }
 .label {
-  padding-inline: 26px;
+  padding-inline: var(--pad);
 }
 .arrow {
   justify-content: center;
-  width: 56px;
+  width: var(--height);
   border-radius: 0 var(--shoulder-s) 0 0;
 }
 .arrow svg {
   transition: transform var(--d-fast) var(--e-arrive);
+}
+
+/* Compact on phones, where it shares the top bar with the wordmark. */
+@media (max-width: 47.99rem) {
+  .button {
+    --height: 48px;
+    --pad: 16px;
+  }
+}
+@media (max-width: 22.5rem) {
+  .arrow {
+    display: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -38,7 +54,7 @@
   }
   .button:hover .arrow {
     /* Holds the width steady while the seam closes. */
-    width: calc(56px + var(--seam));
+    width: calc(var(--height) + var(--seam));
   }
   .button:hover svg {
     transform: translateX(4px);
