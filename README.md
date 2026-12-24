@@ -14,4 +14,6 @@ npm run typecheck
 - `components/vehicles`: every truck and trailer, drawn to one scale (one unit is one inch) from shared parts.
 - `components/partnership`: section 02. It takes over the hero's arch and grows it into the sky-blue scene.
 - `components/dispatch`: section 03. The sky closes into the headline's full stop, and a truck draws a road from there past the three services.
+- `components/journey`: section 04. The road returns and runs around the photograph. `CREDITS.md` records the photograph's source and license.
+- `components/route`: the road, its markers and the truck that draws it, shared by sections 03 and 04.
 - `lib/site.ts`: shared facts and link targets. "Talk to dispatch" leads to the section with the id `carrier-form`, which is not built yet.

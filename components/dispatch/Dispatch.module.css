@@ -16,37 +16,6 @@
   background: linear-gradient(var(--c-sky) 2px, var(--surface) 0);
 }
 
-/* The map lies under the text, the truck over the markers. */
-.map {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  pointer-events: none;
-}
-.over {
-  z-index: 2;
-}
-.road,
-.route {
-  stroke-width: var(--road);
-}
-.road {
-  stroke: var(--c-ink-raised);
-}
-.route {
-  stroke: var(--c-orange);
-}
-.centre {
-  stroke: var(--c-ink);
-  stroke-width: 2px;
-  stroke-dasharray: 14 14;
-}
-.rig {
-  opacity: 0;
-}
-
 /* Opening */
 /* The start of the road, while the stage is held and the map scrolls beneath it. Placed by Dispatch.tsx. */
 .stub {
@@ -145,55 +114,10 @@
 }
 
 .marker {
-  position: relative;
   grid-row: 1;
   grid-column: 1;
-  width: var(--marker);
-  height: var(--marker);
   /* Level with the middle of the number. */
   margin-top: calc(var(--t-display-1) * 0.42 - var(--marker) / 2);
-  border: calc(var(--marker) * 0.13) solid var(--c-control);
-  border-radius: 50%;
-  background: var(--c-ink);
-  transition:
-    transform var(--d-base) var(--e-arrive),
-    border-color var(--d-fast) var(--e-arrive);
-}
-.marker::before,
-.marker::after {
-  content: "";
-  position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  background: var(--c-sky);
-  transform: scale(0);
-  transition: transform var(--d-base) var(--e-arrive);
-}
-/* One ring that opens and is gone when the truck arrives. */
-.marker::after {
-  inset: -16%;
-  border: 3px solid var(--c-sky);
-  background: none;
-  opacity: 0;
-}
-.marker[data-on] {
-  border-color: var(--c-white);
-}
-.marker[data-on]::before {
-  transform: scale(1);
-}
-.marker[data-on]::after {
-  animation: arrive var(--d-cinematic) var(--e-arrive);
-}
-@keyframes arrive {
-  from {
-    transform: scale(0.8);
-    opacity: 1;
-  }
-  to {
-    transform: scale(2);
-    opacity: 0;
-  }
 }
 
 .copy {
@@ -315,13 +239,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title,
-  .marker,
-  .marker::before {
+  .title {
     transition: none;
-  }
-  .marker[data-on]::after {
-    animation: none;
   }
   .service:hover .title,
   .service:hover .marker {
@@ -330,33 +249,6 @@
 }
 
 /* Drawings */
-.whiteTruck {
-  --paint: var(--c-white);
-  --line: var(--c-bone-muted);
-}
-.orangeTruck {
-  --paint: var(--c-orange);
-  --line: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
-}
-.greyTruck {
-  --paint: var(--c-rule-dark);
-  --line: var(--c-ink-muted);
-}
-.body {
-  fill: var(--paint);
-}
-.ribs {
-  stroke: var(--line);
-  stroke-width: 4;
-  fill: none;
-}
-.chassis {
-  fill: var(--c-ink-muted);
-}
-.glass {
-  fill: var(--c-ink);
-}
-
 .pallet rect {
   fill: var(--c-rule-dark);
 }

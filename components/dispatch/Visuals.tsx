@@ -1,5 +1,6 @@
+import route from "@/components/route/route.module.css";
+import { TopTruck } from "@/components/route/TopTruck";
 import styles from "./Dispatch.module.css";
-import { TopTruck } from "./TopTruck";
 
 /**
  * One drawing per service, all seen from above like the route itself.
@@ -54,7 +55,7 @@ export function Trip() {
       <circle cx="96" cy="140" r="11" className={styles.stop} />
       <circle cx="424" cy="140" r="11" className={styles.stop} data-draw="arrive" />
       <g data-draw="truck">
-        <g transform="translate(318 140) scale(0.36)" className={styles.whiteTruck}>
+        <g transform="translate(318 140) scale(0.36)" className={route.whiteTruck}>
           <TopTruck />
         </g>
       </g>
@@ -85,7 +86,7 @@ export function Yard() {
         <g key={i} data-draw="parked">
           <g
             transform={`translate(${47 + i * 84} 112) rotate(-90) scale(0.55)`}
-            className={i === 3 ? styles.orangeTruck : styles.greyTruck}
+            className={i === 3 ? route.orangeTruck : route.greyTruck}
           >
             <TopTruck />
           </g>

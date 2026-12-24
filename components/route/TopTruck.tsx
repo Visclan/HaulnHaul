@@ -1,4 +1,4 @@
-import styles from "./Dispatch.module.css";
+import styles from "./route.module.css";
 
 /** Seen from above, in inches, facing right. The trailer turns about the kingpin at (0, 0). */
 export const TRUCK = { width: 102, kingpinToSteer: 128, kingpinToAxles: 300, nose: 178, tail: 372 };
