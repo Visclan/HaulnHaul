@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { RoadMap, RoadMarker, RoadTruck } from "@/components/route/Road";
 import { createRoad, type Point } from "@/components/route/createRoad";
 import { gsap, useGSAP } from "@/lib/motion";
+import { site } from "@/lib/site";
 import highway from "./highway.jpg";
 import styles from "./Journey.module.css";
 
@@ -158,7 +159,7 @@ export function Journey() {
   );
 
   return (
-    <section ref={root} className={styles.section} aria-labelledby="journey-title">
+    <section ref={root} id={site.approachId} className={styles.section} aria-labelledby="journey-title">
       <div className={styles.day} data-part="day" data-surface="bone">
         <RoadMap />
 

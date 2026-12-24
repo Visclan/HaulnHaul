@@ -37,7 +37,11 @@ export function Intro({ children }: { children: React.ReactNode }) {
       const skip = one<HTMLAnchorElement>("skip");
       const hero = one<HTMLElement>("hero");
       // Everything the visitor must not reach while the preloader plays.
-      const beneath = [hero, ...Array.from(scope.parentElement!.children).filter((el) => el !== scope)] as HTMLElement[];
+      const beneath = [
+        hero,
+        ...Array.from(scope.parentElement!.children).filter((el) => el !== scope),
+        ...document.querySelectorAll("footer"),
+      ] as HTMLElement[];
       const setInert = (inert: boolean) => beneath.forEach((el) => (el.inert = inert));
       const svg: SceneElements = {
         n: one("n"),

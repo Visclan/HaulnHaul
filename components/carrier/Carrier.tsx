@@ -156,6 +156,8 @@ export function Carrier() {
       if (!sent) return;
       done.current!.focus({ preventScroll: true });
       root.current!.scrollIntoView({ block: "start" });
+      // The confirmation is shorter than the form, so everything below has moved.
+      ScrollTrigger.refresh();
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(
         root.current!.querySelectorAll("[data-part='line']"),

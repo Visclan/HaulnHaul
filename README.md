@@ -16,9 +16,12 @@ npm run typecheck
 - `components/dispatch`: section 03. The sky closes into the headline's full stop, and a truck draws a road from there past the three services.
 - `components/journey`: section 04. The road returns and runs around the photograph. `CREDITS.md` records the photograph's source and license.
 - `components/carrier`: section 05, the carrier form. `details.ts` holds the questions and their checks, `sendDetails.ts` runs on the server, and `Rig.tsx` builds the truck from the answers.
+- `components/footer`: section 06, the closing call to action and the footer. Contact details and social profiles come from `lib/site.ts` and are left out while they are missing. Development builds, and builds with `NEXT_PUBLIC_SHOW_MISSING=1`, mark the gaps.
 - `components/route`: the road, its markers and the truck that draws it, shared by sections 03 and 04.
 - `lib/site.ts`: shared facts and link targets. "Talk to dispatch" leads to the section with the id `carrier-form`.
 
 ## Before launch
 
 The carrier form sends its details as JSON to the address in the environment variable `CARRIER_FORM_WEBHOOK`. Until that is set, nothing can be delivered and the form tells the carrier so.
+
+The footer has no email, phone, address or social profiles yet. Add them in `lib/site.ts`.

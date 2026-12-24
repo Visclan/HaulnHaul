@@ -1,13 +1,13 @@
 import styles from "./Button.module.css";
 
-type Props = { children: React.ReactNode } & (
+type Props = { children: React.ReactNode; size?: "large" } & (
   | { href: string; busy?: never }
   /** Without a link it submits the form around it. While busy it keeps its width and ignores presses. */
   | { href?: never; busy?: boolean }
 );
 
 /** Primary button (design.md section 10): a label and an arrow block joined at a seam. */
-export function Button({ href, busy, children }: Props) {
+export function Button({ href, busy, size, children }: Props) {
   const content = (
     <>
       <span className={styles.label}>
@@ -40,11 +40,11 @@ export function Button({ href, busy, children }: Props) {
     </>
   );
   return href === undefined ? (
-    <button className={styles.button} type="submit" aria-disabled={busy || undefined}>
+    <button className={styles.button} data-size={size} type="submit" aria-disabled={busy || undefined}>
       {content}
     </button>
   ) : (
-    <a className={styles.button} href={href}>
+    <a className={styles.button} data-size={size} href={href}>
       {content}
     </a>
   );
