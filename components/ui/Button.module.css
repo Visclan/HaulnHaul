@@ -1,0 +1,60 @@
+.button {
+  display: inline-flex;
+  gap: var(--seam);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-text);
+  font: 600 var(--t-ui) / 1.25 var(--f-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    gap var(--d-fast) var(--e-arrive),
+    transform var(--d-instant) var(--e-arrive);
+}
+
+.label,
+.arrow {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  background: var(--action);
+}
+.label {
+  padding-inline: 26px;
+}
+.arrow {
+  justify-content: center;
+  width: 56px;
+  border-radius: 0 var(--shoulder-s) 0 0;
+}
+.arrow svg {
+  transition: transform var(--d-fast) var(--e-arrive);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    gap: 0;
+  }
+  .button:hover .arrow {
+    /* Holds the width steady while the seam closes. */
+    width: calc(56px + var(--seam));
+  }
+  .button:hover svg {
+    transform: translateX(4px);
+  }
+}
+.button:active {
+  transform: scaleX(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .arrow svg {
+    transition: none;
+  }
+  .button:hover svg,
+  .button:active {
+    transform: none;
+  }
+}

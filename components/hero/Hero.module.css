@@ -1,0 +1,116 @@
+.hero {
+  /* Distance from the screen edge to the page grid. */
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.brand {
+  padding: var(--s-5) var(--edge) 0;
+}
+.wordmark {
+  width: 128px;
+  height: auto;
+}
+
+.scene {
+  /* Room kept free under the headline. */
+  --clear: 14rem;
+  display: grid;
+  flex: 1;
+}
+
+.headline {
+  /* "We dispatch." is 5.66em wide, so this fills the page grid while the height allows it. */
+  --size: min((min(100vw, 105rem + 2 * var(--gutter)) - 2 * var(--gutter)) / 5.8, 30svh);
+  --top: var(--s-7);
+  grid-area: 1 / 1;
+  padding: var(--top) var(--edge) var(--clear);
+  font: 800 var(--size) / 0.9 var(--f-display);
+  letter-spacing: -0.035em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.sky {
+  --rise: 1;
+  --arch-w: 32vw;
+  /* Level with the capitals of the first line. */
+  --arch-top: calc(var(--top) + var(--size) * 0.11);
+  background: var(--c-sky);
+  color: var(--c-ink);
+  clip-path: inset(
+    calc(100% - (100% - var(--arch-top)) * var(--rise)) var(--edge) 0 calc(100% - var(--edge) - var(--arch-w)) round
+      calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
+  );
+}
+
+.foot {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--edge) var(--s-6);
+}
+.lead {
+  max-width: 26em;
+  color: var(--text-muted);
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (min-width: 48rem) {
+  .brand {
+    padding-top: var(--s-6);
+  }
+  .wordmark {
+    width: 160px;
+  }
+  /* The text sits beside the arch, in the space kept free under the headline. */
+  .scene {
+    --clear: 14rem;
+  }
+  .headline {
+    --top: clamp(var(--s-6), 9svh, var(--s-9));
+  }
+  .sky {
+    --arch-w: min(23vw, 22rem);
+  }
+  .foot {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    padding-bottom: var(--s-7);
+  }
+}
+
+/* Wide, short windows: height limits the type, so the second line shifts right to meet the arch. */
+@media (min-aspect-ratio: 2/1) {
+  .second {
+    margin-left: auto;
+  }
+}
+@media (min-width: 48rem) and (max-height: 32rem) {
+  .brand {
+    padding-top: var(--s-4);
+  }
+  .scene {
+    --clear: 10rem;
+  }
+  .headline {
+    --size: 21svh;
+    --top: var(--s-4);
+  }
+  .foot {
+    gap: var(--s-4);
+    padding-bottom: var(--s-5);
+  }
+}
