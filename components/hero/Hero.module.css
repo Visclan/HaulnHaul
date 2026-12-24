@@ -21,35 +21,40 @@
 }
 
 .scene {
-  /* Room kept free under the headline. */
-  --clear: 10rem;
+  /* Trailer length. Two trailers, the bar and the paragraph share one screen. */
+  --w: min(108vw, 118svh, 110rem);
+  /* Where the lettering starts on the trailer, so that it lands on the page grid. */
+  --inset: 0.1;
+  --top: 14svh;
+  --clear: var(--s-7);
+  --arch-w: 32vw;
+  --arch-top: var(--s-6);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
 }
 
 .headline {
-  /* "We dispatch." is 5.66em wide, so this fills the page grid while the height allows it. */
-  --size: min((min(100vw, 105rem + 2 * var(--gutter)) - 2 * var(--gutter)) / 5.8, 30svh);
-  --top: var(--s-7);
+  position: relative;
   grid-area: 1 / 1;
   padding: var(--top) var(--edge) var(--clear);
-  font: 800 var(--size) / 0.9 var(--f-display);
+  font: 800 1rem / 1 var(--f-display);
   letter-spacing: -0.035em;
 }
-.line {
-  display: block;
-  width: fit-content;
-  white-space: nowrap;
+/* The noses run off the screen, toward the tractors. */
+.first {
+  margin-left: calc(var(--w) * var(--inset) * -1);
+}
+.second {
+  margin-top: calc(var(--w) * 0.03);
+  margin-left: calc(100% - var(--w) * (1 - var(--inset)));
 }
 
 .sky {
   --rise: 1;
   position: relative;
-  --arch-w: 32vw;
-  /* Level with the capitals of the first line. */
-  --arch-top: calc(var(--top) + var(--size) * 0.11);
+  grid-area: 1 / 1;
   background: var(--c-sky);
-  color: var(--c-orange);
   clip-path: inset(
     calc(100% - (100% - var(--arch-top)) * var(--rise)) var(--edge) 0 calc(100% - var(--edge) - var(--arch-w)) round
       calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
@@ -78,14 +83,11 @@
   .wordmark {
     width: 160px;
   }
-  /* The text sits beside the arch, in the space kept free under the headline. */
+  /* The text sits beside the arch, in the space kept free under the trailers. */
   .scene {
-    --clear: 10rem;
-  }
-  .headline {
-    --top: clamp(var(--s-6), 9svh, var(--s-9));
-  }
-  .sky {
+    --w: min(98vw, 118svh, 110rem);
+    --top: clamp(var(--s-4), 4svh, var(--s-8));
+    --clear: 9rem;
     --arch-w: min(23vw, 22rem);
   }
   .lead {
@@ -97,24 +99,18 @@
   }
 }
 
-/* Wide, short windows: height limits the type, so the second line shifts right to meet the arch. */
-@media (min-aspect-ratio: 2/1) {
-  .second {
-    margin-left: auto;
-  }
-}
 @media (min-width: 48rem) and (max-height: 32rem) {
   .bar {
     padding-top: var(--s-4);
   }
   .scene {
-    --clear: 7rem;
-  }
-  .headline {
-    --size: 21svh;
-    --top: var(--s-4);
+    --w: 108svh;
+    --top: var(--s-3);
+    --clear: 6rem;
+    --arch-top: var(--s-3);
   }
   .lead {
-    padding-bottom: var(--s-5);
+    max-width: 44%;
+    padding-bottom: var(--s-4);
   }
 }

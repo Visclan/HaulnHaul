@@ -134,7 +134,7 @@ The rules that follow from this:
 1. **Text on orange or sky is always ink.** White text on orange is never allowed, including on buttons.
 2. **Orange text is allowed only on ink.** To emphasize a word on a light surface, set ink text on an orange block.
 3. The orange "n" in the wordmark is exempt as part of a logo. The wordmark always has an accessible name.
-4. Orange on sky appears only at very large sizes or on decorative details: the preloader "n", the hero headline (an owner-approved exception to the contrast target), and the numbers and markers in section 02. Never use it for reading text.
+4. Orange on sky appears only at very large sizes or on decorative details: the preloader "n", the orange hero trailer (whose lettering is ink), and the numbers and markers in section 02. Never use it for reading text.
 
 ### Surfaces
 
@@ -731,7 +731,7 @@ Update this table whenever a section is approved.
 | Section | Surface | Composition | Motion level | Status | Approved exceptions |
 |---|---|---|---|---|---|
 | Preloader | Orange, sky, ink | Section 8 | 3 | Built, awaiting approval | One 1.5% overshoot as the "n" recovers from the squeeze, for the soft physical response in the owner's concept |
-| Hero | Ink | Full field. Two-line headline across the grid, crossed by a sky arch | 3, as the end of the preloader scene | Design and wording approved 24 December 2026. Later changes awaiting review | Owner's choices: the headline turns orange, not ink, where it crosses the sky; the primary button sits top right; the paragraph is Funnel Display 500 instead of Geist. "We dispatch." is sized to fill the page grid, which can exceed `--t-mega`. |
+| Hero | Ink | Two 53 ft dry van trailers, one white and one orange, each carrying a line of the headline in ink, in front of a sky arch | 3, as the end of the preloader scene | Wording approved 24 December 2026. Trailers awaiting review | Owner's choices: the headline is painted on dry van trailers that roll in from each side and leave the same way; the primary button sits top right; the paragraph is Funnel Display 500 instead of Geist. The trailers are drawn to scale in `components/hero/Trailer.tsx` and their wheels turn by the distance travelled. The orange trailer uses orange mixed with 18% ink for its seams and rails. |
 | 02 The partnership | Sky | Stepped ledger. Three-line headline, then three full-width lines with a chapter under each | 3 for the arch, 1 for the chapters | Built, awaiting approval | Follows the hero's level 3 directly, because the arch joins the two scenes at the owner's request. Orange on sky for the full stop, the numbers and the load markers; the text itself is always ink. Descriptions are Funnel Display 500, as in the hero. |
 
 ---

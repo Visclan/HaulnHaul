@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { rollWheels } from "@/components/hero/rollWheels";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import styles from "./Partnership.module.css";
 
@@ -71,11 +72,12 @@ export function Partnership() {
           sky.style.clipPath = `inset(${mix(from.top, -0.22 * vw, grow)}px ${right}px ${mix(from.bottom, 0, Math.min(1, grow * 2.5))}px ${left}px round ${radius}px ${radius}px 0 0)`;
         };
 
-        // The hero lines leave the way they came. xPercent, because Intro owns their x.
-        const travel = (sign: number) => (_: number, line: HTMLElement) => ((sign * window.innerWidth) / line.offsetWidth) * 100;
+        // The hero trailers leave the way they came. xPercent, because Intro owns their x.
+        const travel = (sign: number) => (_: number, line: HTMLElement) => ((sign * 1.1 * window.innerWidth) / line.offsetWidth) * 100;
 
         const change = gsap.timeline({
           defaults: { ease: "none" },
+          onUpdate: () => rollWheels([...heroPart("line-1"), ...heroPart("line-2")]),
           scrollTrigger: {
             start: () => top() - LEAVE * height(),
             end: () => top() + height(),

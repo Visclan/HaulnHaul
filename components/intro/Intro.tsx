@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { HAUL_PATH, N, N_PATH } from "@/lib/glyphs";
+import { rollWheels } from "@/components/hero/rollWheels";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import { INTRO_SEEN_KEY } from "./mode";
 import { lockPage } from "./lockPage";
@@ -82,14 +83,17 @@ export function Intro({ children }: { children: React.ReactNode }) {
 
         // Stages 9 and 10. One scrubbed timeline, measured in viewport heights.
         const [first, second] = [all("line-1"), all("line-2")];
-        const journey = gsap.timeline({ defaults: { ease: "none" } });
+        const journey = gsap.timeline({
+          defaults: { ease: "none" },
+          onUpdate: () => rollWheels([...first, ...second]),
+        });
         journey
           .to(cue, { autoAlpha: 0, duration: 0.12 }, 0)
           .fromTo(scene, { k: 0 }, { k: 1, duration: ZOOM - 0.03, onUpdate: draw, immediateRender: false }, 0)
           // The screen is entirely ink here, and so is the hero behind it.
           .set(stage, { visibility: "hidden" }, ZOOM)
-          .fromTo(first, { x: () => -window.innerWidth }, { x: 0, duration: 0.42, ease: "power3.out" }, ZOOM)
-          .fromTo(second, { x: () => window.innerWidth }, { x: 0, duration: 0.42, ease: "power3.out" }, ZOOM)
+          .fromTo(first, { x: () => -1.1 * window.innerWidth }, { x: 0, duration: 0.42, ease: "power3.out" }, ZOOM)
+          .fromTo(second, { x: () => 1.1 * window.innerWidth }, { x: 0, duration: 0.42, ease: "power3.out" }, ZOOM)
           .fromTo(all("sky"), { "--rise": 0 }, { "--rise": 1, duration: 0.45, ease: "power2.out" }, ZOOM + 0.06)
           .to({}, { duration: 0.01 }, ZOOM + REVEAL - 0.01);
         // Opacity only, not visibility, so the button can still be reached with Tab.

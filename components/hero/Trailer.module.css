@@ -1,0 +1,131 @@
+/* Sized by --w, the length of the trailer, which the parent sets. */
+.trailer {
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 636 / 162;
+}
+.white {
+  --box: var(--c-white);
+  --line: var(--c-rule);
+  --rail: var(--c-rule);
+  --mark: var(--c-orange);
+}
+.orange {
+  --box: var(--c-orange);
+  --line: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
+  --rail: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
+  --mark: var(--c-ink);
+}
+
+.drawing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The road, from the edge of the screen to the back of the trailer. */
+.trailer::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  height: var(--seam);
+  background: var(--c-ink-muted);
+}
+.left::before {
+  inset-inline: -100vw 0;
+}
+.right::before {
+  inset-inline: 0 -100vw;
+}
+
+.lettering {
+  position: absolute;
+  top: 0;
+  color: var(--c-ink);
+  /* Box height, so the capitals sit in the middle of the side panel. */
+  height: calc(var(--w) * 118 / 636);
+  font-size: calc(var(--w) * 0.137);
+  line-height: calc(var(--w) * 107 / 636);
+  white-space: nowrap;
+}
+.left .lettering {
+  left: calc(var(--w) * var(--inset));
+}
+.right .lettering {
+  right: calc(var(--w) * var(--inset));
+}
+
+.box {
+  fill: var(--box);
+}
+.rail {
+  fill: var(--rail);
+}
+.seam {
+  stroke: var(--line);
+  stroke-width: 0.7;
+  fill: none;
+}
+.rivets {
+  stroke: var(--line);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5.5;
+  fill: none;
+}
+.tapeBand {
+  stroke: var(--c-white);
+  stroke-width: 3;
+}
+.tapeMarks {
+  stroke: var(--mark);
+  stroke-width: 3;
+  stroke-dasharray: 11 7;
+}
+.tapeBase {
+  fill: var(--c-bone-muted);
+}
+.size {
+  fill: var(--c-ink);
+  font: 700 11px var(--f-display);
+  letter-spacing: 0;
+}
+.light {
+  fill: var(--mark);
+}
+
+.frame {
+  fill: var(--c-ink-muted);
+}
+.steel {
+  fill: var(--c-control);
+}
+.brace {
+  stroke: var(--c-control);
+  stroke-width: 2;
+  fill: none;
+}
+.skirt {
+  fill: var(--c-rule-dark);
+}
+.skirtSeam {
+  stroke: var(--c-ink-raised);
+  stroke-width: 1;
+}
+.tyre {
+  fill: var(--c-rule-dark);
+}
+.sidewall {
+  fill: var(--c-ink-raised);
+}
+.rim {
+  fill: var(--c-bone-muted);
+}
+.dish {
+  fill: var(--c-control);
+}
+.dark {
+  fill: var(--c-ink);
+}

@@ -28,6 +28,11 @@
   z-index: var(--z-preloader);
 }
 
+/* Holds the page until lockPage takes over. Nothing shifts, because the screen is plain orange. */
+:global(html[data-intro="play"]:not([data-intro-ready])) {
+  overflow: hidden;
+}
+
 /* First frame, before any script: the inside of the giant orange "n". */
 :global(html[data-intro="play"]:not([data-intro-ready])) .stage {
   background: var(--c-orange);
