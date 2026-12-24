@@ -1,0 +1,144 @@
+/* Design tokens, copied from design.md section 18. Change them there first. */
+:root {
+  /* Color */
+  --c-orange: #FF6B2C;
+  --c-sky: #65C7E8;
+  --c-ink: #101010;
+  --c-white: #FFFFFF;
+  --c-bone: #F4F3EF;
+  --c-ink-raised: #1C1C1C;
+  --c-ink-muted: #55534E;
+  --c-bone-muted: #B8B6B0;
+  --c-control: #777570;
+  --c-rule: #D9D7D0;
+  --c-rule-dark: #3A3A38;
+  --c-error: #B3261E;
+
+  /* Type: the font loader sets --font-funnel and --font-geist */
+  --f-display: var(--font-funnel, "Funnel Display"), Arial, sans-serif;
+  --f-text: var(--font-geist, "Geist"), Arial, sans-serif;
+  --t-mega: clamp(4.5rem, 1.167rem + 14.815vw, 14.5rem);
+  --t-display-1: clamp(3.25rem, 1.5rem + 7.778vw, 8.5rem);
+  --t-display-2: clamp(2.625rem, 1.5rem + 5vw, 6rem);
+  --t-h1: clamp(2.125rem, 1.5rem + 2.778vw, 4rem);
+  --t-h2: clamp(1.75rem, 1.417rem + 1.481vw, 2.75rem);
+  --t-h3: clamp(1.375rem, 1.25rem + 0.556vw, 1.75rem);
+  --t-lead: clamp(1.1875rem, 1.083rem + 0.463vw, 1.5rem);
+  --t-body: clamp(1.0625rem, 1.042rem + 0.093vw, 1.125rem);
+  --t-ui: 1rem;
+  --t-small: 0.875rem;
+
+  /* Space */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --space-stack: clamp(2rem, 1.167rem + 3.704vw, 4.5rem);
+  --space-section-tight: clamp(3.5rem, 2.333rem + 5.185vw, 7rem);
+  --space-section: clamp(5.5rem, 3.333rem + 9.63vw, 12rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 0.167rem + 4.815vw, 4.5rem);
+  --content-max: 105rem;
+  --measure: 65ch;
+  --grid-columns: 4;
+  --grid-gap: 1rem;
+
+  /* Shape */
+  --seam: 3px;
+  --shoulder-s: 18px;
+  --shoulder-l: clamp(3rem, 1.5rem + 6vw, 8rem);
+
+  /* Motion */
+  --d-instant: 120ms;
+  --d-fast: 220ms;
+  --d-base: 450ms;
+  --d-slow: 800ms;
+  --d-cinematic: 1200ms;
+  --e-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-travel: cubic-bezier(0.76, 0, 0.24, 1);
+  --e-depart: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Layers */
+  --z-content: 1;
+  --z-nav: 100;
+  --z-menu: 200;
+  --z-preloader: 300;
+  --z-skip-link: 400;
+}
+
+@media (min-width: 48rem) {
+  :root { --grid-columns: 8; --grid-gap: 1.5rem; }
+}
+
+@media (min-width: 75rem) {
+  :root { --grid-columns: 12; --grid-gap: 2rem; }
+}
+
+/* Surfaces */
+:root,
+[data-surface="white"] {
+  --surface: var(--c-white);
+  --text: var(--c-ink);
+  --text-muted: var(--c-ink-muted);
+  --rule: var(--c-rule);
+  --action: var(--c-orange);
+  --action-text: var(--c-ink);
+  --focus: var(--c-ink);
+}
+[data-surface="bone"] {
+  --surface: var(--c-bone);
+  --text: var(--c-ink);
+  --text-muted: var(--c-ink-muted);
+  --rule: var(--c-rule);
+  --action: var(--c-orange);
+  --action-text: var(--c-ink);
+  --focus: var(--c-ink);
+}
+[data-surface="ink"] {
+  --surface: var(--c-ink);
+  --text: var(--c-white);
+  --text-muted: var(--c-bone-muted);
+  --rule: var(--c-rule-dark);
+  --action: var(--c-orange);
+  --action-text: var(--c-ink);
+  --focus: var(--c-white);
+}
+[data-surface="orange"] {
+  --surface: var(--c-orange);
+  --text: var(--c-ink);
+  --text-muted: var(--c-ink);
+  --rule: var(--c-ink);
+  --action: var(--c-ink);
+  --action-text: var(--c-white);
+  --focus: var(--c-ink);
+}
+[data-surface="sky"] {
+  --surface: var(--c-sky);
+  --text: var(--c-ink);
+  --text-muted: var(--c-ink);
+  --rule: var(--c-ink);
+  --action: var(--c-ink);
+  --action-text: var(--c-white);
+  --focus: var(--c-ink);
+}
+
+[data-surface] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-max));
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}

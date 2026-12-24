@@ -134,7 +134,7 @@ The rules that follow from this:
 1. **Text on orange or sky is always ink.** White text on orange is never allowed, including on buttons.
 2. **Orange text is allowed only on ink.** To emphasize a word on a light surface, set ink text on an orange block.
 3. The orange "n" in the wordmark is exempt as part of a logo. The wordmark always has an accessible name.
-4. The orange "n" on sky appears only in the preloader, at a size where its shape is unmistakable.
+4. Orange on sky appears only at very large sizes or on decorative details: the preloader "n", the orange hero trailer (whose lettering is ink), and the numbers and truck cabs in section 02. Never use it for reading text.
 
 ### Surfaces
 
@@ -357,27 +357,29 @@ The preloader is a central brand interaction. **Its ten stages and their order a
 
 ### Sequence
 
-Stages 1 to 8 play automatically in about 4 seconds. Stages 9 and 10 belong to the visitor's scroll.
+Stages 1 to 8 play automatically in about 3.9 seconds. Stages 9 and 10 belong to the visitor's scroll.
 
 | # | Fixed event | Start | Duration | Ease | Implementation |
 |---|---|---|---|---|---|
-| 1 | Orange fills the viewport | 0.00s | 0.35s hold | – | The orange is the "n" itself, scaled until its solid part covers the screen |
-| 2 | The orange scales down to reveal a massive lowercase "n" | 0.35s | 1.20s | travel | `k` goes from 1 to 0 |
-| 3 | The background becomes sky blue | 0.35s | Set at once | – | The background is hidden behind the "n" when it changes, so sky appears as the letter shrinks |
-| 4 | One black "Haul" enters from the left, the other from the right | 1.45s | 0.70s | travel | Both start fully off screen and mirror each other |
-| 5 | Both press against the orange "n" | 2.15s | 0.18s | arrive | Words stay in contact as `squeeze` goes from 1 to 0.92 |
-| 6 | The "n" compresses and absorbs the black | 2.20s | 0.40s | arrive | Fill goes from orange to ink while `squeeze` returns to 1. The words recoil by 0.04em so that a sliver of sky separates the three shapes. |
-| 7 | Both words slide away | 2.90s | 0.65s | depart | They leave the way they came |
-| 8 | The black "n" remains | 3.55s | 0.35s settle | – | Then a quiet "Scroll" cue appears |
-| 9 | On scroll, the same "n" grows until black covers the viewport | Scroll | 120% of viewport height | linear | `k` goes from 0 to 1, pinned and scrubbed |
-| 10 | Black reveals the hero | Scroll | Next 30% | linear | The hero already sits beneath on the same ink. The stage is hidden when the screen is entirely ink, then the hero content enters. |
+| 1 | Orange fills the viewport | 0.00s | 0.30s hold | – | The orange is the "n" itself, scaled until its solid part covers the screen |
+| 2 | The orange scales down to reveal a massive lowercase "n" | 0.30s | 1.25s | travel | `k` goes from 1 to 0 |
+| 3 | The background becomes sky blue | 0.30s | Set at once | – | The background is hidden behind the "n" when it changes, so sky appears as the letter shrinks |
+| 4 | One black "Haul" enters from the left, the other from the right | 1.40s | 0.65s | impact | One shared value drives both, so they mirror each other exactly. They are still moving when they hit. |
+| 5 | Both press against the orange "n" | 2.05s | 0.24s | arrive | Words stay in contact as `squeeze` goes from 1 to 0.90. The letter grows slightly taller as it narrows. |
+| 6 | The "n" absorbs the black | 2.08s | 0.62s | – | Ink enters where each word touches, fills that leg, climbs and meets in the arch. Meanwhile `squeeze` returns through 1.015 to 1. The words then recoil by 0.04em so that a sliver of sky separates the three shapes. |
+| 7 | Both words slide away | 3.25s | 0.60s | depart | They leave the way they came |
+| 8 | The black "n" remains | 3.85s | – | – | A quiet "Scroll" cue appears |
+| 9 | On scroll, the same "n" grows until black covers the viewport | Scroll | 120% of viewport height | linear | `k` goes from 0 to 1, scrubbed |
+| 10 | Black reveals the hero | Scroll | Next 75% | – | The hero already sits beneath on the same ink. The stage is hidden when the screen is entirely ink, then the hero content enters while the hero holds still. |
+
+**impact** is `cubic-bezier(0.55, 0, 0.75, 0.65)`. It is used only here, because the collision needs momentum left at the moment of contact.
 
 **Consequence for the hero:** its opening surface must be ink `#101010`. It may change afterwards.
 
 ### One "n", start to finish
 
 - A single `<path>` in one inline, full-viewport SVG plays every stage. It is never swapped, duplicated or covered by a rectangle that imitates it.
-- Its fill changes from orange to ink once, in stage 6.
+- Its fill changes from orange to ink once, in stage 6. While the ink spreads, two shapes clipped to the same path draw it inside the letter.
 - The two "Haul"s use Funnel Display 800 at -0.045em, converted to paths in the same SVG. This removes any dependence on font loading.
 
 ### Geometry
@@ -421,7 +423,7 @@ function measureWords(vw, vh, gutter, squeeze = 1) {
 }
 ```
 
-These functions were tested in Chromium with the master path at 320×568, 390×844, 820×1180, 844×390, 1024×768, 1440×900, 1920×1080 and 2560×1080. At `k = 1`, every pixel was a single color at every size. The full timeline still has to be built and tested.
+The site version is in `components/intro/scene.ts`, which adds the vertical give and the ink. In Chromium, the black "n" covered every pixel at 320×568, 390×844, 844×390, 820×1180, 1024×768, 1440×900 and 2560×1080.
 
 ### Build requirements
 
@@ -434,7 +436,7 @@ These functions were tested in Chromium with the master path at 320×568, 390×8
 ### Behavior
 
 - **Lock the page only while stages 1 to 7 play.** The page beneath cannot be scrolled or used during that time. Always restore scrolling at stage 8, including if the animation fails.
-- **Never trap the visitor.** A scroll attempt, tap or key press during stages 1 to 7 speeds the timeline to stage 8 within 0.4s.
+- **Never trap the visitor.** A scroll attempt, tap or key press during stages 1 to 7 speeds the timeline to stage 8 within 0.8s, so the collision is still seen.
 - Provide a "Skip intro" link as the first focusable element. It moves focus to the hero.
 - The preloader is not tied to asset loading and must never wait for the network.
 - **Proposed:** it plays in full on the first homepage visit in a browser session. Later visits in that session open at stage 8, so the scroll interaction remains.
@@ -569,6 +571,7 @@ A carrier visiting for the first time should learn what HaulnHaul does, that it 
 
 **Priorities, in order:** what we do, why you can rely on us, how it works, what to do next.
 
+- The primary action is "Talk to dispatch". It leads to a carrier details form (MC number, fleet size, fleet type, factoring and similar) in its own section, which the owner will brief later. That section must use the id `carrier-form`.
 - One primary conversion runs through the whole site. A phone route is always available as well.
 - A contact action is reachable from every screen through the navigation, and appears in the page at least every three sections.
 - Write in plain, active sentences. Say what happens: "We book the load, handle the paperwork and check in along the way."
@@ -621,7 +624,7 @@ The target is WCAG 2.2 level AA.
 
 ## 14. Technical and performance rules
 
-The repository is empty at version 1.0, so there is no existing stack to follow. **Proposed** starting point:
+The site uses:
 
 | Need | Choice |
 |---|---|
@@ -631,7 +634,7 @@ The repository is empty at version 1.0, so there is no existing stack to follow.
 | Fonts | `next/font`, self-hosted |
 | Images | `next/image` |
 
-Once the project is set up, its actual architecture takes precedence, and this table must be updated. Do not add another framework, styling system or animation library without a genuine technical reason and the owner's approval.
+Do not add another framework, styling system or animation library without a genuine technical reason and the owner's approval.
 
 ### Implementation
 
@@ -727,7 +730,9 @@ Update this table whenever a section is approved.
 
 | Section | Surface | Composition | Motion level | Status | Approved exceptions |
 |---|---|---|---|---|---|
-| Preloader | Orange, sky, ink | Section 8 | 3 | Sequence fixed, not built | – |
+| Preloader | Orange, sky, ink | Section 8 | 3 | Approved 24 December 2026 | One 1.5% overshoot as the "n" recovers from the squeeze, for the soft physical response in the owner's concept |
+| Hero | Ink | Two trucks pulling 53 ft dry van trailers, one rig white and one orange, each trailer carrying a line of the headline in ink, in front of a sky arch | 3, as the end of the preloader scene | Approved 24 December 2026 | Owner's choices: the headline is painted on dry van trailers with trucks in front, which drive in from each side and leave the same way; the primary button sits top right; the paragraph is Funnel Display 500 instead of Geist. The rigs are drawn to one scale, one unit to an inch, in `components/vehicles`, and their wheels turn by the distance travelled. The orange rig uses orange mixed with 18% ink for its seams and rails. |
+| 02 The partnership | Sky | Stepped ledger. Three-line headline, then three full-width lines with a chapter under each | 3 for the arch, 1 for the chapters | Approved 24 December 2026 | Follows the hero's level 3 directly, because the arch joins the two scenes at the owner's request. Orange on sky for the full stop, the numbers and the truck cabs; the text itself is always ink. Each chapter line is a road, and a truck drives in along it with its wheels turning: a reefer for 01, a flatbed for 02 and a box truck for 03 (owner's choice). They share the hero's drawing parts in `components/vehicles` and one scale, so the box truck is shorter. Descriptions are Funnel Display 500, as in the hero. |
 
 ---
 
@@ -749,7 +754,7 @@ These apply until the owner changes them.
 
 Do not guess these.
 
-- The main action for carriers: sign-up form, phone call or something else
+- The final field list for the carrier form
 - Which carriers to focus on, such as owner-operators or fleets, and which equipment types
 - Exact services and areas covered
 - Phone, email, hours and business address

@@ -1,0 +1,116 @@
+.hero {
+  /* Distance from the screen edge to the page grid. */
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--edge) 0;
+}
+.wordmark {
+  width: 112px;
+  height: auto;
+}
+
+.scene {
+  /* Trailer length. With its truck, a rig is 1.37 times as long. */
+  --w: min(77vw, 118svh);
+  /* Where the lettering starts on the trailer, so that it lands on the page grid. */
+  --inset: 0.165;
+  --top: 14svh;
+  --clear: var(--s-7);
+  --arch-w: 32vw;
+  --arch-top: var(--s-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+}
+
+.headline {
+  position: relative;
+  grid-area: 1 / 1;
+  padding: var(--top) var(--edge) var(--clear);
+  font: 800 1rem / 1 var(--f-display);
+  letter-spacing: -0.035em;
+}
+.first {
+  margin-left: calc(var(--w) * var(--inset) * -1);
+}
+.second {
+  margin-top: calc(var(--w) * 0.03);
+  margin-left: calc(100% - var(--w) * (1 - var(--inset)));
+}
+
+.sky {
+  --rise: 1;
+  position: relative;
+  grid-area: 1 / 1;
+  background: var(--c-sky);
+  clip-path: inset(
+    calc(100% - (100% - var(--arch-top)) * var(--rise)) var(--edge) 0 calc(100% - var(--edge) - var(--arch-w)) round
+      calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
+  );
+}
+
+.opening {
+  position: absolute;
+  inset: var(--arch-top) var(--edge) 0 auto;
+  width: var(--arch-w);
+}
+
+.lead {
+  max-width: 21em;
+  margin-inline: var(--edge);
+  padding-block: var(--s-6);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    padding-top: var(--s-6);
+  }
+  .wordmark {
+    width: 160px;
+  }
+  /* The text sits beside the arch, in the space kept free under the trailers. */
+  .scene {
+    --w: min(70vw, 108svh);
+    --inset: 0.06;
+    --top: clamp(var(--s-4), 6svh, var(--s-9));
+    --clear: 9rem;
+    --arch-w: min(23vw, 22rem);
+  }
+  .lead {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: min(21em, 55%);
+    padding-bottom: var(--s-7);
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 32rem) {
+  .bar {
+    padding-top: var(--s-4);
+  }
+  .scene {
+    --w: 92svh;
+    --top: var(--s-2);
+    --clear: 5rem;
+    --arch-top: var(--s-3);
+  }
+  .lead {
+    max-width: 60%;
+    padding-bottom: var(--s-4);
+  }
+}

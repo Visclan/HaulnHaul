@@ -1,0 +1,213 @@
+/* Sized by --w, the length of the trailer, which the parent sets. */
+.trailer {
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 636 / 162;
+}
+.white {
+  --box: var(--c-white);
+  --line: var(--c-rule);
+  --rail: var(--c-rule);
+  --mark: var(--c-orange);
+}
+.orange {
+  --box: var(--c-orange);
+  --line: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
+  --rail: color-mix(in srgb, var(--c-orange), var(--c-ink) 18%);
+  --mark: var(--c-ink);
+}
+
+.drawing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The road, from the edge of the screen to the front bumper. The truck reaches 236 units past the trailer. */
+.trailer::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  height: var(--seam);
+  background: var(--c-ink-muted);
+}
+.left::before {
+  inset-inline: calc(var(--w) * -236 / 636) -100vw;
+}
+.right::before {
+  inset-inline: -100vw calc(var(--w) * -236 / 636);
+}
+
+.lettering {
+  position: absolute;
+  top: 0;
+  color: var(--c-ink);
+  /* Box height, so the capitals sit in the middle of the side panel. */
+  height: calc(var(--w) * 118 / 636);
+  font-size: calc(var(--w) * 0.137);
+  line-height: calc(var(--w) * 107 / 636);
+  white-space: nowrap;
+}
+.right .lettering {
+  left: calc(var(--w) * var(--inset));
+}
+.left .lettering {
+  right: calc(var(--w) * var(--inset));
+}
+
+.box {
+  fill: var(--box);
+}
+.rail {
+  fill: var(--rail);
+}
+.seam {
+  stroke: var(--line);
+  stroke-width: 0.7;
+  fill: none;
+}
+.rivets {
+  stroke: var(--line);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5.5;
+  fill: none;
+}
+.tapeBand {
+  stroke: var(--c-white);
+  stroke-width: 3;
+}
+.tapeMarks {
+  stroke: var(--mark);
+  stroke-width: 3;
+  stroke-dasharray: 11 7;
+}
+.tapeBase {
+  fill: var(--c-bone-muted);
+}
+.panel {
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: none;
+}
+.white .panel {
+  stroke: var(--c-bone-muted);
+}
+.glass {
+  fill: var(--c-ink-raised);
+}
+.glint {
+  fill: var(--c-ink-muted);
+}
+.mirrorEdge {
+  stroke: var(--c-control);
+  stroke-width: 1;
+  fill: none;
+}
+.lamp {
+  fill: var(--c-bone);
+  stroke: var(--c-control);
+  stroke-width: 0.8;
+}
+.brand {
+  fill: var(--c-ink);
+}
+.white .brandN {
+  fill: var(--c-orange);
+}
+.size {
+  fill: var(--c-ink);
+  font: 700 11px var(--f-display);
+  letter-spacing: 0;
+}
+.light {
+  fill: var(--mark);
+}
+
+.frame {
+  fill: var(--c-ink-muted);
+}
+.steel {
+  fill: var(--c-control);
+}
+.brace {
+  stroke: var(--c-control);
+  stroke-width: 2;
+  fill: none;
+}
+.skirt {
+  fill: var(--c-rule-dark);
+}
+.skirtSeam {
+  stroke: var(--c-ink-raised);
+  stroke-width: 1;
+}
+.tyre {
+  fill: var(--c-rule-dark);
+}
+.sidewall {
+  fill: var(--c-ink-raised);
+}
+.rim {
+  fill: var(--c-bone-muted);
+}
+.dish {
+  fill: var(--c-control);
+}
+.dark {
+  fill: var(--c-ink);
+}
+
+.truck {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cooler {
+  fill: var(--c-bone);
+  stroke: var(--c-bone-muted);
+  stroke-width: 1;
+}
+.vents {
+  stroke: var(--c-control);
+  stroke-width: 2.5;
+}
+.flake {
+  stroke: var(--c-sky);
+  stroke-width: 6;
+  stroke-linecap: square;
+  fill: none;
+}
+.deck {
+  fill: var(--c-ink-raised);
+}
+.tapeMarksOnDeck {
+  stroke: var(--c-orange);
+  stroke-width: 3;
+  stroke-dasharray: 11 7;
+}
+.lumber {
+  fill: var(--c-bone);
+}
+.boards {
+  stroke: var(--c-bone-muted);
+  stroke-width: 1.2;
+}
+.strap {
+  stroke: var(--c-ink);
+  stroke-width: 4;
+}
+
+/* A parent may set --nudge, a small extra turn for when it shifts the vehicle on hover. */
+.nudge {
+  transform: rotate(var(--nudge, 0rad));
+  transition: transform var(--d-base) var(--e-arrive);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    transition: none;
+  }
+}

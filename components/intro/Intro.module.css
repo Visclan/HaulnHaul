@@ -1,0 +1,108 @@
+.root {
+  position: relative;
+  background: var(--c-ink);
+}
+
+/* Without a mode on <html> there is no intro: the hero is simply the page. */
+.stage,
+.runway,
+.hold,
+.skip {
+  display: none;
+}
+
+:global(html[data-intro]) .stage {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background: var(--c-sky);
+  color: var(--c-ink);
+}
+
+:global(html[data-intro="play"]) .stage,
+:global(html[data-intro="rest"]) .stage {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-preloader);
+}
+
+/* Holds the page until lockPage takes over. Nothing shifts, because the screen is plain orange. */
+:global(html[data-intro="play"]:not([data-intro-ready])) {
+  overflow: hidden;
+}
+
+/* First frame, before any script: the inside of the giant orange "n". */
+:global(html[data-intro="play"]:not([data-intro-ready])) .stage {
+  background: var(--c-orange);
+}
+:global(html[data-intro]:not([data-intro-ready])) .svg,
+:global(html[data-intro]:not([data-intro-ready])) .cue {
+  visibility: hidden;
+}
+
+/* ZOOM in Intro.tsx. The hold is REVEAL there plus LEAVE in Partnership.tsx. */
+:global(html[data-intro="play"]) .runway,
+:global(html[data-intro="rest"]) .runway {
+  display: block;
+  height: 120vh;
+  height: 120lvh;
+}
+:global(html[data-intro="play"]) .hold,
+:global(html[data-intro="rest"]) .hold {
+  display: block;
+  height: 175vh;
+  height: 175lvh;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+}
+:global(html[data-intro="still"]) .hero {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.cue {
+  position: absolute;
+  top: calc(100vh - var(--s-8));
+  top: calc(100svh - var(--s-8));
+  inset-inline: 0;
+}
+.cueLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  font: 500 var(--t-ui) / 1.25 var(--f-text);
+}
+:global(html[data-intro="still"]) .cue {
+  display: none;
+}
+
+:global(html[data-intro="play"]) .skip,
+:global(html[data-intro="rest"]) .skip {
+  position: fixed;
+  top: var(--s-4);
+  left: var(--s-4);
+  z-index: var(--z-skip-link);
+  display: block;
+  padding: var(--s-4) var(--s-5);
+  font: 600 var(--t-ui) / 1.25 var(--f-text);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  outline-color: var(--c-white);
+  outline-offset: -6px;
+}
+:global(html[data-intro]) .skip:focus {
+  transform: none;
+}
