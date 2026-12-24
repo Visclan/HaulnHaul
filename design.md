@@ -2,7 +2,7 @@
 
 This is the single source of truth for how the HaulnHaul website looks, moves and behaves. Read it before building or changing any section. When a decision is not covered here, choose consistency, clarity, brand identity and performance over extra visual complexity.
 
-**Status:** version 1.0. No site code or approved sections exist yet.
+**Status:** version 1.0, approved by the owner on 24 December 2026.
 
 **How to read the rules:** "Must" and "never" are fixed. "Default" means use this unless the section's concept gives a reason not to. Items marked **Proposed** are choices this document makes on the owner's behalf and are listed in [section 17](#17-open-decisions-and-missing-facts).
 
@@ -433,7 +433,8 @@ These functions were tested in Chromium with the master path at 320×568, 390×8
 
 ### Behavior
 
-- **Never trap the visitor.** Do not lock scrolling. A scroll, tap or key press during stages 1 to 7 speeds the timeline to stage 8 within 0.4s.
+- **Lock the page only while stages 1 to 7 play.** The page beneath cannot be scrolled or used during that time. Always restore scrolling at stage 8, including if the animation fails.
+- **Never trap the visitor.** A scroll attempt, tap or key press during stages 1 to 7 speeds the timeline to stage 8 within 0.4s.
 - Provide a "Skip intro" link as the first focusable element. It moves focus to the hero.
 - The preloader is not tied to asset loading and must never wait for the network.
 - **Proposed:** it plays in full on the first homepage visit in a browser session. Later visits in that session open at stage 8, so the scroll interaction remains.
