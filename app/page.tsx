@@ -1,10 +1,14 @@
 import { Hero } from "@/components/hero/Hero";
 import { Intro } from "@/components/intro/Intro";
+import { Partnership } from "@/components/partnership/Partnership";
 
 export default function Home() {
   return (
-    <Intro>
-      <Hero />
-    </Intro>
+    <main>
+      <Intro>
+        <Hero />
+      </Intro>
+      <Partnership />
+    </main>
   );
 }

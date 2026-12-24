@@ -37,7 +37,7 @@
   visibility: hidden;
 }
 
-/* ZOOM and REVEAL in Intro.tsx */
+/* ZOOM in Intro.tsx. The hold is REVEAL there plus LEAVE in Partnership.tsx. */
 :global(html[data-intro="play"]) .runway,
 :global(html[data-intro="rest"]) .runway {
   display: block;
@@ -47,8 +47,8 @@
 :global(html[data-intro="play"]) .hold,
 :global(html[data-intro="rest"]) .hold {
   display: block;
-  height: 75vh;
-  height: 75lvh;
+  height: 175vh;
+  height: 175lvh;
 }
 
 .hero {

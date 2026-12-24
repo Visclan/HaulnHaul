@@ -40,6 +40,6 @@ svg {
   outline-offset: 3px;
 }
 
-main:focus {
+[tabindex="-1"]:focus {
   outline: none;
 }

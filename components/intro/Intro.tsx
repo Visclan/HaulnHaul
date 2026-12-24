@@ -35,6 +35,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
       const cueLabel = one<HTMLElement>("cue-label");
       const skip = one<HTMLAnchorElement>("skip");
       const hero = one<HTMLElement>("hero");
+      // Everything the visitor must not reach while the preloader plays.
+      const beneath = [hero, ...Array.from(scope.parentElement!.children).filter((el) => el !== scope)] as HTMLElement[];
+      const setInert = (inert: boolean) => beneath.forEach((el) => (el.inert = inert));
       const svg: SceneElements = {
         n: one("n"),
         letter: one("letter"),
@@ -114,7 +117,7 @@ export function Intro({ children }: { children: React.ReactNode }) {
         let unlock = () => {};
         const finish = () => {
           unlock();
-          hero.inert = false;
+          setInert(false);
           page.dataset.intro = "rest";
           try {
             sessionStorage.setItem(INTRO_SEEN_KEY, "1");
@@ -138,7 +141,7 @@ export function Intro({ children }: { children: React.ReactNode }) {
           .fromTo(cueLabel, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, ">");
 
         if (play) {
-          hero.inert = true;
+          setInert(true);
           gsap.set(cueLabel, { opacity: 0 });
           window.scrollTo(0, 0);
           unlock = lockPage({
@@ -160,9 +163,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
           journey.progress(1);
           hero.focus({ preventScroll: true });
         };
-        // Tabbing into the hero while the "n" still covers it brings it into view.
+        // Tabbing into the hero while the "n" or the next scene covers it brings it into view.
         const onFocus = () => {
-          if (window.scrollY < end() - 2) jumpToHero();
+          if (window.scrollY < end() - 2 || window.scrollY > end() + 0.2 * height()) jumpToHero();
         };
         skip.addEventListener("click", onSkip);
         hero.addEventListener("focusin", onFocus);
@@ -172,7 +175,7 @@ export function Intro({ children }: { children: React.ReactNode }) {
           hero.removeEventListener("focusin", onFocus);
           resize.disconnect();
           unlock();
-          hero.inert = false;
+          setInert(false);
         };
       });
 
@@ -217,9 +220,9 @@ export function Intro({ children }: { children: React.ReactNode }) {
       </div>
       <div className={styles.runway} />
       <div className={styles.track}>
-        <main id="hero" tabIndex={-1} className={styles.hero} data-intro-part="hero">
+        <div id="hero" tabIndex={-1} className={styles.hero} data-intro-part="hero">
           {children}
-        </main>
+        </div>
         <div className={styles.hold} />
       </div>
     </div>

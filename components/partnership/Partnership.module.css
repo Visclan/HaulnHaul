@@ -1,0 +1,187 @@
+/* The arch between the scenes. Partnership.tsx cuts it to shape and shows it. */
+.sky {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  background: var(--c-sky);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.section {
+  --edge: max(var(--gutter), (100% - var(--content-max)) / 2);
+  position: relative;
+  padding: var(--space-section) var(--edge);
+  overflow: clip;
+}
+
+/* With motion, the first screen lies over the end of the hero and lets the arch show through. */
+:global(html[data-intro="play"]) .section,
+:global(html[data-intro="rest"]) .section {
+  margin-top: -100vh;
+  margin-top: -100svh;
+  background: linear-gradient(transparent calc(100svh - 1px), var(--surface) 0);
+}
+
+.mask {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for letters that reach past the tight line height. */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.headline {
+  --size: min(18.6vw, 27svh, 20rem);
+  font: 800 var(--size) / 0.86 var(--f-display);
+  letter-spacing: -0.045em;
+}
+.headline .mask:nth-child(2) .line {
+  margin-left: auto;
+}
+.stop {
+  color: var(--c-orange);
+}
+
+.chapters {
+  margin: var(--space-section) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+.chapter + .chapter {
+  margin-top: var(--space-section-tight);
+}
+
+.load {
+  grid-row: 1;
+  grid-column: var(--start) / -1;
+  justify-self: start;
+  margin-bottom: var(--s-6);
+}
+.loadBody {
+  display: block;
+  width: 56px;
+  height: 32px;
+  border-radius: 0 var(--shoulder-s) 0 0;
+  background: var(--c-orange);
+  transition: transform var(--d-base) var(--e-arrive);
+}
+/* Runs the full width of the screen, just under the load. */
+.rule {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 100vw;
+  height: var(--seam);
+  margin-left: -50vw;
+  background: var(--c-ink);
+  transform-origin: left;
+}
+
+.number {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  color: var(--c-orange);
+  font: 800 max(var(--t-mega), 26vw) / 0.84 var(--f-display);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  padding-top: var(--s-5);
+}
+.title {
+  font: 800 var(--t-display-2) / 0.94 var(--f-display);
+  letter-spacing: -0.035em;
+  transition: transform var(--d-base) var(--e-arrive);
+}
+.text {
+  max-width: 21em;
+  margin-top: var(--s-5);
+  font: 500 var(--t-h3) / 1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* The load stops further along the line with each chapter. */
+.chapter {
+  --start: 1;
+}
+.chapter:nth-child(2) {
+  --start: 2;
+}
+.chapter:nth-child(3) {
+  --start: 3;
+}
+
+@media (min-width: 48rem) {
+  .chapter,
+  .chapter:nth-child(2),
+  .chapter:nth-child(3) {
+    --start: 4;
+  }
+  .number,
+  .body {
+    grid-row: 2;
+  }
+  .number {
+    grid-column: 1 / 4;
+    font-size: min(var(--t-mega), 17vw);
+  }
+  .body {
+    grid-column: var(--start) / -1;
+    padding-top: 0;
+  }
+}
+
+/* Each chapter steps further right. */
+@media (min-width: 75rem) {
+  .chapter:nth-child(2) {
+    --start: 5;
+  }
+  .chapter:nth-child(3) {
+    --start: 6;
+  }
+}
+@media (min-width: 85rem) {
+  .chapter:nth-child(2) {
+    --start: 6;
+  }
+  .chapter:nth-child(3) {
+    --start: 8;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter:hover .title {
+    transform: translateX(var(--s-4));
+  }
+  .chapter:hover .loadBody {
+    transform: translateX(var(--s-7));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .loadBody {
+    transition: none;
+  }
+  .chapter:hover .title,
+  .chapter:hover .loadBody {
+    transform: none;
+  }
+}

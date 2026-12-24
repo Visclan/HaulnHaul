@@ -35,6 +35,8 @@ export function Hero() {
         {/* The same headline again in orange on sky, visible only through the arch. */}
         <div className={`${styles.headline} ${styles.sky}`} data-hero="sky" aria-hidden="true">
           <Lines />
+          {/* Invisible outline of the arch. The next section measures it to grow from it. */}
+          <span className={styles.opening} data-hero="opening" />
         </div>
       </div>
       <p className={styles.lead} data-hero="follow">

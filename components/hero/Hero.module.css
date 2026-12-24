@@ -44,6 +44,7 @@
 
 .sky {
   --rise: 1;
+  position: relative;
   --arch-w: 32vw;
   /* Level with the capitals of the first line. */
   --arch-top: calc(var(--top) + var(--size) * 0.11);
@@ -53,6 +54,12 @@
     calc(100% - (100% - var(--arch-top)) * var(--rise)) var(--edge) 0 calc(100% - var(--edge) - var(--arch-w)) round
       calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
   );
+}
+
+.opening {
+  position: absolute;
+  inset: var(--arch-top) var(--edge) 0 auto;
+  width: var(--arch-w);
 }
 
 .lead {
